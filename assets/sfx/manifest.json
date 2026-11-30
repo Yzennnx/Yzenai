@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "sampleRate": 48000,
+  "channels": 2,
+  "sounds": [
+    {
+      "id": "lever-pull",
+      "file": "assets/sfx/lever-pull.wav",
+      "duration": 0.45,
+      "category": "roulette",
+      "description": "Metallic industrial lever clunk followed by coiled spring zip"
+    },
+    {
+      "id": "reel-tick",
+      "file": "assets/sfx/reel-tick.wav",
+      "duration": 0.06,
+      "category": "roulette",
+      "description": "Crisp mechanical ratchet click for spinning slot reel"
+    },
+    {
+      "id": "reel-lock-threat",
+      "file": "assets/sfx/reel-lock-threat.wav",
+      "duration": 1.2,
+      "category": "roulette",
+      "description": "Heavy industrial slam with dark horror sub-bass drop"
+    },
+    {
+      "id": "reel-lock-role",
+      "file": "assets/sfx/reel-lock-role.wav",
+      "duration": 0.6,
+      "category": "roulette",
+      "description": "Sharp electronic lock chime layered with metallic latch clack"
+    },
+    {
+      "id": "sub-boom",
+      "file": "assets/sfx/sub-boom.wav",
+      "duration": 1.4,
+      "category": "impact",
+      "description": "Deep 48Hz cinematic horror impact boom"
+    },
+    {
+      "id": "roulette-preview-mix",
+      "file": "assets/sfx/roulette-preview-mix.wav",
+      "duration": 5.5,
+      "category": "bed",
+      "description": "Exact 5.5s timed survival roulette audio bed (hum, lever 0.20s, threat ticks 0.45-2.55s, slam+boom 2.65s, role ticks 2.80-3.35s, role lock 3.45s, riser 3.60-5.40s)"
+    }
+  ]
+}

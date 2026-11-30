@@ -1,0 +1,155 @@
+{
+  "version": "1.0.0",
+  "killers": [
+    {
+      "id": "velociraptor",
+      "label": "VELOCIRAPTOR",
+      "threat": "THREAT: EXTREME",
+      "category": "dinosaur",
+      "accent": "#ff9f1c",
+      "safe": false
+    },
+    {
+      "id": "trex",
+      "label": "T-REX",
+      "threat": "THREAT: EXTREME",
+      "category": "dinosaur",
+      "accent": "#e63946",
+      "safe": false
+    },
+    {
+      "id": "spinosaurus",
+      "label": "SPINOSAURUS",
+      "threat": "THREAT: EXTREME",
+      "category": "dinosaur",
+      "accent": "#2ec4b6",
+      "safe": false
+    },
+    {
+      "id": "titanoboa",
+      "label": "TITANOBOA",
+      "threat": "THREAT: HIGH",
+      "category": "dinosaur",
+      "accent": "#8ac926",
+      "safe": false
+    },
+    {
+      "id": "skinwalker",
+      "label": "THE SKINWALKER",
+      "threat": "THREAT: EXTREME",
+      "category": "cryptid",
+      "accent": "#dce8f5",
+      "safe": false
+    },
+    {
+      "id": "wendigo",
+      "label": "THE WENDIGO",
+      "threat": "THREAT: EXTREME",
+      "category": "cryptid",
+      "accent": "#8ecae6",
+      "safe": false
+    },
+    {
+      "id": "weeping-woman",
+      "label": "THE WEEPING WOMAN",
+      "threat": "THREAT: EXTREME",
+      "category": "horror",
+      "accent": "#c7d6e6",
+      "safe": false
+    },
+    {
+      "id": "mimic",
+      "label": "THE MIMIC",
+      "threat": "THREAT: UNKNOWN",
+      "category": "horror",
+      "accent": "#ff4d6d",
+      "safe": false
+    },
+    {
+      "id": "stalker",
+      "label": "THE STALKER",
+      "threat": "THREAT: EXTREME",
+      "category": "monster",
+      "accent": "#ff3842",
+      "safe": false
+    },
+    {
+      "id": "huntsman",
+      "label": "GIANT HUNTSMAN",
+      "threat": "THREAT: HIGH",
+      "category": "monster",
+      "accent": "#e5383b",
+      "safe": false
+    },
+    {
+      "id": "shadow-man",
+      "label": "THE SHADOW MAN",
+      "threat": "THREAT: EXTREME",
+      "category": "anomaly",
+      "accent": "#adb5bd",
+      "safe": false
+    },
+    {
+      "id": "leviathan",
+      "label": "DEEP LEVIATHAN",
+      "threat": "THREAT: EXTREME",
+      "category": "monster",
+      "accent": "#00bbf9",
+      "safe": false
+    },
+    {
+      "id": "safe",
+      "label": "EMPTY — YOU SURVIVE",
+      "threat": "SAFE",
+      "category": "safe",
+      "accent": "#f4c430",
+      "safe": true
+    }
+  ],
+  "roles": {
+    "runner": {
+      "id": "runner",
+      "label": "RUNNER",
+      "gear": "UNARMED · HOODIE SURVIVOR",
+      "accent": "#2ec4b6"
+    },
+    "fighterClasses": [
+      {
+        "id": "cop",
+        "label": "COP",
+        "gear": "TACTICAL FLASHLIGHT · SIDEARM",
+        "accent": "#3a86ff"
+      },
+      {
+        "id": "firefighter",
+        "label": "FIREFIGHTER",
+        "gear": "FIRE AXE · HEAVY TURNOUT GEAR",
+        "accent": "#ff595e"
+      },
+      {
+        "id": "ranger",
+        "label": "RANGER",
+        "gear": "FLARE GUN · HUNTING KNIFE",
+        "accent": "#6a994e"
+      },
+      {
+        "id": "mechanic",
+        "label": "MECHANIC",
+        "gear": "HEAVY WRENCH · BLOWTORCH",
+        "accent": "#ff9f1c"
+      },
+      {
+        "id": "soldier",
+        "label": "SOLDIER",
+        "gear": "COMBAT RIFLE · NIGHT VISION",
+        "accent": "#588157"
+      },
+      {
+        "id": "security",
+        "label": "SECURITY",
+        "gear": "STUN BATON · KEYCARD RING",
+        "accent": "#8338ec"
+      }
+    ]
+  }
+}

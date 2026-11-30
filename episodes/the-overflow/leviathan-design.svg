@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" role="img" aria-labelledby="title description">
+  <title id="title">Deep Leviathan character design</title>
+  <desc id="description">A side view with the Runner for scale, and a three-quarter close-up of the scarred skull, cloudy eye, and bent railing caught on the lower jaw.</desc>
+  <defs>
+    <linearGradient id="page" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#111b22"/><stop offset="1" stop-color="#0a1118"/>
+    </linearGradient>
+    <linearGradient id="skin" x2=".17" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#87958e"/><stop offset=".26" stop-color="#485d5b"/><stop offset=".58" stop-color="#283c41"/><stop offset=".86" stop-color="#172a33"/><stop offset="1" stop-color="#101b25"/>
+    </linearGradient>
+    <linearGradient id="bone" x2=".1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#98a597"/><stop offset=".38" stop-color="#657970"/><stop offset="1" stop-color="#2a4145"/>
+    </linearGradient>
+    <linearGradient id="jaw" x2=".2" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#3f5352"/><stop offset="1" stop-color="#17272f"/>
+    </linearGradient>
+    <radialGradient id="pool">
+      <stop stop-color="#42606b"/><stop offset="1" stop-color="#172630"/>
+    </radialGradient>
+    <radialGradient id="eye">
+      <stop stop-color="#d6e0cf"/><stop offset=".65" stop-color="#90a7a0"/><stop offset="1" stop-color="#4d686d"/>
+    </radialGradient>
+    <filter id="texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence baseFrequency=".087 .19" numOctaves="3" seed="18"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+    <path id="body" d="M72 347 C125 340 167 308 189 262 C176 259 155 250 143 231 C195 252 244 244 277 225 C324 246 377 241 442 217 C510 195 585 171 660 177 C695 174 722 147 756 143 C783 153 803 151 840 145 C910 133 973 153 1013 172 C1057 174 1116 189 1150 212 C1175 224 1207 242 1213 262 C1212 280 1188 295 1154 301 C1108 312 1067 312 1020 315 C963 342 888 365 816 366 C755 370 705 369 654 353 C599 343 558 320 505 309 C438 293 380 299 327 293 C262 288 243 280 217 294 C174 336 129 358 72 347 Z"/>
+    <path id="head" d="M420 831 C447 796 480 722 522 670 C560 626 613 607 684 601 C736 580 807 570 884 581 C939 589 977 610 1003 630 C1056 646 1093 666 1123 704 C1131 721 1115 737 1095 748 C1120 751 1139 769 1126 794 C1107 832 1024 862 942 865 C900 875 860 887 817 887 C749 906 686 912 624 897 C593 911 568 922 539 921 C550 905 560 882 563 866 C518 860 467 848 420 831 Z"/>
+  </defs>
+
+  <rect width="1440" height="1000" fill="url(#page)"/>
+  <text x="48" y="50" fill="#96b0b5" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="4">THE OVERFLOW</text>
+  <text x="47" y="101" fill="#edf2e8" font-family="Segoe UI, Arial, sans-serif" font-size="49" font-weight="750">Deep Leviathan</text>
+  <text x="1390" y="96" fill="#96b0b5" font-family="Segoe UI, Arial, sans-serif" font-size="18" text-anchor="end">Character design</text>
+
+  <rect x="48" y="124" width="1344" height="367" rx="12" fill="url(#pool)" stroke="#415760"/>
+  <g fill="none" stroke="#91b4ba" opacity=".15">
+    <path d="M64 289 H1380 M64 319 H1380 M64 349 H1380 M64 379 H1380 M64 409 H1380"/>
+    <path d="M194 139 V430 M344 139 V430 M494 139 V430 M644 139 V430 M794 139 V430 M944 139 V430 M1094 139 V430 M1244 139 V430"/>
+  </g>
+  <text x="73" y="159" fill="#cbdada" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="650">Side profile</text>
+  <ellipse cx="685" cy="378" rx="498" ry="29" fill="#14232e" opacity=".52"/>
+  <g id="leviathan-profile">
+  <use href="#body" fill="url(#skin)" stroke="#0d1821" stroke-width="5"/>
+  <use href="#body" fill="#aabbb4" filter="url(#texture)" opacity=".2"/>
+  <path d="M117 341 Q185 318 214 269 Q333 270 459 226 Q569 190 657 194 Q733 190 756 153 Q771 175 839 157 Q931 145 1008 182" fill="none" stroke="#a9b6a1" stroke-width="3.5" opacity=".48"/>
+  <path d="M271 267 C413 275 479 228 608 227 C725 220 772 196 888 199 C874 219 868 256 873 283 C740 312 630 299 534 281 C430 270 385 297 271 267 Z" fill="#59706d" opacity=".38"/>
+  <path d="M626 321 Q743 306 812 319 Q865 322 894 309 Q863 355 780 399 Q757 410 725 415 Q744 387 758 354 Q689 350 626 321 Z" fill="url(#jaw)" stroke="#162731" stroke-width="4"/>
+  <path d="M720 329 Q779 353 836 321 M753 394 Q801 374 852 340" fill="none" stroke="#849890" stroke-width="2" opacity=".45"/>
+  <path d="M1009 183 Q1090 180 1160 229 Q1199 248 1210 264 Q1166 279 1106 282 L1016 301 Q984 303 959 288 Q968 239 1009 183Z" fill="url(#bone)"/>
+  <path d="M1210 267 Q1171 279 1137 276 Q1100 270 1067 284 Q1035 299 1004 293 Q1037 311 1078 300 Q1122 288 1159 289 Q1183 285 1202 279" fill="#121e26"/>
+  <path d="M1029 222 Q1042 208 1062 219 Q1054 237 1031 231 Z" fill="#19282d"/>
+  <ellipse cx="1048" cy="222" rx="6" ry="4.8" fill="url(#eye)"/>
+  <path d="M978 219 Q959 247 974 283 M946 218 Q924 251 941 290 M914 218 Q891 254 908 291" fill="none" stroke="#12232d" stroke-width="10" stroke-linecap="round"/>
+  <path d="M978 223 Q967 253 979 280 M946 223 Q935 254 946 286 M914 222 Q901 252 913 287" fill="none" stroke="#95a493" stroke-width="2.5" opacity=".5"/>
+  <path d="M1119 204 L1102 219 L1106 225 L1092 236 M1137 212 L1121 229 L1123 236 L1111 244" fill="none" stroke="#b6b8a1" stroke-width="2.4" opacity=".72"/>
+  <path d="M1136 286 L1130 306 L1154 311 L1164 293 M1131 302 L1172 321 L1188 315" fill="none" stroke="#1d2020" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1136 286 L1130 304 L1154 310 L1164 293 M1130 302 L1172 319 L1187 314" fill="none" stroke="#bd9672" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  </g>
+  <g transform="translate(1285 265)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-11 47 L-15 66 h-6 M6 47 L10 66 h6" stroke="#101b25" stroke-width="7" fill="none"/>
+    <path d="M-13 22 L-24 43 M9 22 L20 42" stroke="#101b25" stroke-width="7"/>
+    <path d="M-11 18 Q0 13 10 18 L12 46 Q0 52 -13 46Z" fill="#39546c" stroke="#101b25" stroke-width="2"/>
+    <path d="M4 21 L7 33" stroke="#e1aa67" stroke-width="2"/>
+    <circle cx="-2" cy="7" r="12" fill="#d6e2e1" stroke="#101b25" stroke-width="2"/>
+    <path d="M-8 8 h-1 M0 8 h-1" stroke="#172633" stroke-width="2"/>
+  </g>
+  <path d="M1239 335 H1361 V345 H1239Z M1251 345 V362 M1339 345 V362" fill="#4a6068" stroke="#728b92" stroke-width="2"/>
+  <text x="1299" y="385" text-anchor="middle" fill="#d2dddd" font-family="Segoe UI, Arial, sans-serif" font-size="16">Runner for scale</text>
+  <path d="M72 447 H1208 M72 439 V455 M356 441 V453 M640 439 V455 M924 441 V453 M1208 439 V455" fill="none" stroke="#81a0a7" stroke-width="1.5"/>
+  <text x="640" y="474" text-anchor="middle" fill="#a5bdc1" font-family="Segoe UI, Arial, sans-serif" font-size="15">Approx. 27 m nose to tail</text>
+
+  <rect x="48" y="511" width="1344" height="441" rx="12" fill="url(#pool)" stroke="#415760"/>
+  <text x="73" y="552" fill="#cbdada" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="650">Three-quarter head</text>
+  <ellipse cx="830" cy="899" rx="385" ry="34" fill="#151f28" opacity=".56"/>
+  <g id="leviathan-head">
+  <use href="#head" fill="url(#skin)" stroke="#0d1921" stroke-width="6"/>
+  <use href="#head" fill="#abbeb4" filter="url(#texture)" opacity=".2"/>
+  <path d="M514 688 Q567 629 633 627 Q697 598 760 608 Q689 632 656 681 Q632 729 628 781 Q566 803 493 800 Q484 776 514 688Z" fill="#637873" opacity=".35"/>
+  <path d="M715 650 C757 604 829 590 893 596 Q962 600 1005 639 Q1082 650 1116 706 Q1128 721 1083 738 Q1041 749 989 737 Q938 740 889 761 Q849 779 790 785 Q759 775 729 742 Q706 694 715 650Z" fill="url(#bone)"/>
+  <path d="M726 661 Q777 607 864 607 Q935 609 986 638 Q1010 652 1060 658" fill="none" stroke="#c1c8ac" stroke-width="4" opacity=".52"/>
+  <path d="M1110 756 Q1130 774 1116 790 Q1051 844 937 851 Q888 873 815 872 Q782 866 775 832 Q798 802 849 793 Q951 774 1003 768 Z" fill="url(#jaw)"/>
+  <path d="M1119 724 Q1103 749 1050 753 Q1015 753 984 747 Q940 746 898 769 Q835 793 776 790 Q802 814 843 811 Q894 808 935 792 Q967 778 997 781 Q1008 781 1015 773 Q1066 781 1107 763 L1095 748 Q1117 736 1119 724Z" fill="#0e1c23"/>
+  <path d="M1012 774 l7 11 4 -13 M1034 775 l5 10 6 -11 M1063 771 l5 8 6 -10 M978 781 l6 9 6 -11 M942 791 l5 8 7 -12" fill="#bcc1a6" opacity=".8"/>
+  <path d="M825 822 Q873 825 937 798 Q988 780 1046 793 Q1096 792 1114 774" fill="none" stroke="#8b9a89" stroke-width="3" opacity=".47"/>
+  <path d="M747 677 Q712 722 729 789 M705 674 Q665 726 685 802 M664 675 Q622 735 640 810" fill="none" stroke="#12232c" stroke-width="19" stroke-linecap="round"/>
+  <path d="M747 681 Q724 729 738 785 M705 678 Q679 731 695 799 M664 680 Q638 740 649 807" fill="none" stroke="#a4b0a0" stroke-width="3.2" opacity=".61"/>
+  <path d="M602 711 Q585 748 585 784 M575 709 Q560 742 557 773 M561 815 Q611 814 671 842 M526 831 Q574 835 618 859" fill="none" stroke="#a0b4ac" stroke-width="2.5" opacity=".34"/>
+  <path d="M765 701 Q784 678 815 683 Q830 685 844 695 Q822 724 785 719 Q771 715 765 701 Z" fill="#1d302f"/>
+  <path d="M770 701 Q796 679 839 695 M780 717 Q809 729 831 706" fill="none" stroke="#a3ab94" stroke-width="3" opacity=".59"/>
+  <ellipse cx="804" cy="700" rx="15" ry="11" fill="url(#eye)" transform="rotate(-10 804 700)"/>
+  <path d="M799 696 Q804 694 811 695" fill="none" stroke="#dce1cc" stroke-width="2" opacity=".65"/>
+  <path d="M964 638 L939 660 L944 671 L915 690 M980 649 L963 666 L966 676 L943 696" fill="none" stroke="#323d3a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M966 636 L941 659 L946 670 L917 689 M982 647 L965 665 L968 676 L945 695" fill="none" stroke="#c2bca0" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M1019 693 Q1037 687 1052 695 Q1039 703 1023 703 Z M1070 702 Q1082 700 1091 706 Q1080 711 1070 710Z" fill="#354642"/>
+  <path d="M990 775 L980 830 L1022 847 L1040 790 M977 820 L1050 857 L1091 842" fill="none" stroke="#161d20" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M990 775 L980 829 L1021 846 L1039 790 M979 819 L1050 855 L1091 841" fill="none" stroke="#b3916e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M991 781 L982 827 L1021 843 M1047 852 L1089 839" fill="none" stroke="#ddd0a1" stroke-width="1.5" opacity=".8"/>
+
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#dce7e1" stroke-linejoin="round">
+    <path d="M680 558 H766 L803 596 V684 M73 804 H216 L274 768 H634 M1092 841 H1170 L1210 801 H1364" stroke="#a8c0be" stroke-width="1.4" opacity=".7" fill="none"/>
+    <circle cx="803" cy="684" r="3" fill="#c4d3ca"/><circle cx="634" cy="768" r="3" fill="#c4d3ca"/><circle cx="1092" cy="841" r="3" fill="#c4d3ca"/>
+    <text x="680" y="547">Clouded eye</text>
+    <text x="73" y="792">Three deep gill slits</text>
+    <text x="1364" y="787" text-anchor="end">Bent catwalk railing</text>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+{
+  "version": "1.0.0",
+  "studio": "Stickman Horror Studio",
+  "roster": "assets/stickman/roster.json",
+  "sfxManifest": "assets/sfx/manifest.json",
+  "components": [
+    {
+      "name": "Stickman",
+      "path": "assets/stickman/Stickman.jsx",
+      "description": "Pure 2D vector SVG stickman rig with role outfits, straight rounded-cap limbs, expressions, and sweat micro-acting."
+    },
+    {
+      "name": "SurvivalRoulette",
+      "path": "assets/stickman/SurvivalRoulette.jsx",
+      "description": "Dual-reel survival roulette intro (killer threat reel + runner/fighter role reel) with lever pull and lock flashes."
+    },
+    {
+      "name": "KillerArt",
+      "path": "assets/stickman/KillerArt.jsx",
+      "description": "Vector horror silhouettes and threat cards for every killer in roster.json."
+    },
+    {
+      "name": "RouletteFigure",
+      "path": "assets/stickman/RouletteFigure.jsx",
+      "description": "Grounded full-body SVG figures for the car-wash roulette lineup on a shared floor line, with Empty immediately before The Stalker."
+    },
+    {
+      "name": "InspectionTrack",
+      "path": "assets/stickman/InspectionTrack.jsx",
+      "description": "Five-second full-figure roulette with an Empty near-miss, a Stalker reveal, and a Runner role stamp."
+    },
+    {
+      "name": "Stalker",
+      "path": "assets/stickman/Stalker.jsx",
+      "description": "Articulated full-body Stalker with front and three-quarter views, straight limbs, a rotating wrist, a pressable hand, and planted boots."
+    },
+    {
+      "name": "AtmosphereOverlay",
+      "path": "assets/stickman/AtmosphereOverlay.jsx",
+      "description": "Shared CaptionTrack, Fireflies, Vignette, and EyelidBlink atmospheric compositing layers."
+    }
+  ],
+  "poses": [
+    "idle",
+    "walk",
+    "run",
+    "reach",
+    "knock",
+    "clutch"
+  ],
+  "expressions": [
+    "neutral",
+    "alert",
+    "dread",
+    "panic",
+    "shock",
+    "determined",
+    "closed"
+  ],
+  "roles": [
+    "runner",
+    "cop",
+    "firefighter",
+    "ranger",
+    "mechanic",
+    "soldier",
+    "security"
+  ],
+  "pipelineScripts": {
+    "voice": "tools/generate-voice.py",
+    "mixAudio": "tools/mix-audio.py",
+    "renderEpisode": "tools/render-episode.mjs",
+    "syncDrive": "tools/gdrive-sync.mjs"
+  }
+}

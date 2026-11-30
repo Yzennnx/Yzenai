@@ -1,109 +1,127 @@
-# Episode title
+# Episode Title
 
-**Creative reference:** [Nightmare Roulette camera, pacing, and voice guide](../references/long-form-camera-voice/README.md). In an episode plan, use `../../references/long-form-camera-voice/README.md` for this link.
+**Creative reference:** [Nightmare Roulette camera, pacing, and voice guide](../../references/long-form-camera-voice/README.md) · [Stickman Horror Studio skill](../../.agents/skills/stickman-horror-studio/SKILL.md).
 
 **Status:** Planning / In production / In review / Delivered  
-**Premise:**  
-**Format and aspect ratio:** Short or long episode. Default 9:16.  
-**Target runtime:**  
-**Opening hook:**  
-**Main event on screen and when it happens:**  
-**Ending payoff:**  
-**Narrator and tone:** Approved series narrator. Record episode-specific delivery notes and the chosen opening take.
+**Roulette Slot & Threat Level:** e.g., `THE VENDING MACHINE — THREAT: EXTREME`  
+**Other Slots Shown on Roulette Intro:** (4–6 catchy, random slots + 1 safe/empty slot)  
+**Format & Aspect Ratio:** `9:16` (`1080×1920`, 30 fps) for Shorts/TikTok/Reels, or `16:9` (`1920×1080`, 30 fps) for long-form  
+**Target Runtime:** 1:15–1:30 (short) or 3–5 minutes (long), unless the user sets another target  
+**Opening Hook:**  
+**Escalating Event:**  
+**Ending Twist / Payoff:**  
+**Narrator & Tone:** Local Chatterbox Nano CPU narrator (grounded, tense, unhurried delivery with deliberate silent holds for horror foley).
 
-## Story and sources
+**Visual continuity:** Record the source of each light change and the lead’s face highlight, midtone, and rim colors through the ending.
 
-Trace two or three consequences from the main event. For each one, note what changes on the character while it happens and what the narration adds. If an anatomy cutaway or inset helps, specify the on-character shot immediately before and after it and what changes carry across the cut. For science episodes, record the source beside each claim that drives the story. For fictional episodes, state the rules of the scenario.
+**Character construction:** For a new or revised rig, link a pivot diagram, silhouette, and dressed proof. Use straight shoulder-to-wrist and hip-to-ankle limbs. Note the sleeve draw order and the step or reach to check.
 
-## Script and shots
+**Sound continuity:** Record each location bed, the sound that returns at the payoff, and where score yields to proof cues. Use the [horror scene and audio production plan](../../references/long-form-camera-voice/audio-production-plan.md) for scene writing, direction, and asset sourcing.
 
-List the exact narration in order and mark stress, pauses, and tone shifts. Link a sketch of any location where the viewpoint changes. Mark the important props, landmarks, eyelines, and direction of travel. For both formats, record what each camera change reveals and what matches across the cut. Mark the main event and first consequence for the early preview. Update times after choosing the narration take.
+**Audio proof:** Pick a 15–20 second range for a new voice or score direction. List what the audience must hear with captions hidden.
 
-| Time | Narration and delivery | Viewpoint and purpose | Action and continuity | Sound and captions |
+---
+
+## Scenario Before Shot Planning
+
+Write the story through its ending before assigning scene times or camera angles. Answer these in concrete actions.
+
+| Story question | Answer |
+| --- | --- |
+| What does the lead need to do, and what closes their window? | |
+| How does the killer behave in this setting, and what visible or audible event lets the lead discover it? | |
+| What risky choice does the lead make using that discovery, and how does the killer respond? | |
+| Which early clue, prop, or sound returns to determine the outcome? | |
+
+Read the story in order. Each consequence should change the next choice, the audience's understanding, or the price of acting. If the lead tries several exits, make each attempt teach or cost them something they carry forward.
+
+## Scene Outline
+
+Write one row per scene before planning shots. State the lead's goal and what they expect to work. Specify the killer's move or visible change that breaks that expectation, how the lead notices, and what they decide to do next. Mark the sound or image that will return at the payoff.
+
+| Time and location | Lead's goal and visible action | Killer action and what changes | Evidence the lead can act on | Decision that causes the next scene |
 | --- | --- | --- | --- | --- |
-| 0:00– | | First-person, third-person, overhead, or insert | | |
+| | | | | |
 
-### Long episode beat map
+---
 
-Use this section for 3–5-minute episodes. Group the shots into beats and identify the first visible event, the reversal, the lead's decision, and the payoff.
+## 3D Set and Action Blocking
 
-| Time | What changes | Question or action that carries into the next beat |
-| --- | --- | --- |
-| 0:00– | | |
+For each major location, sketch the entry, goal, alternate route, cover, killer's position, and camera side. Mark where the set changes the lead's options. Plan one recognizable landmark, a distinct palette, a foreground object that can hide or reveal action, and a prop detail that earns a close-up. Block the hardest scare with simple 3D geometry and the actual 2D poses before final narration timing. See the [2D and 3D staging guide](../../references/long-form-camera-voice/README.md#stage-2d-action-in-a-3d-set).
 
-**Full-length rough cut and review notes** — Save path, runtime, and changes to pace, viewpoint continuity, or payoff.
-
-## New references needed (Approval Gate)
-
-Audit every shot against `tools/blender-rig/` (`cameras.json`, `actions.json`, `hand-poses.json`, `lighting.json`) and `assets/series-lead/` before production. **Do not begin episode animation until the user approves this table and all listed references are generated, visually verified, and registered into the shared library.** Write `None — all shots covered by existing universal references.` if no new references are needed.
-
-| Missing movement / angle / hand grip / prop | Shots needing it | Pipeline (3D Body Rig / 3D Hand Rig / 2D Close-Up) | Permanent target path | Approved |
+| Set and landmark | Lead and killer routes | Obstacle, prop, or sightline that changes the scene | Foot and hand contacts | Two angles to preview |
 | --- | --- | --- | --- | --- |
-| | | | | [ ] |
+| | | | | |
 
-## Motion briefs
+## Shot-by-Shot Script & Visual Plan (2–4 s Beats)
 
-Copy this brief for the opening event, each major consequence, and any prop or surface contact that sells a story beat. Group actions in the same setup if one preview can verify them all.
+Fill **What the Audience Learns** first, then choose the angle. Establish the route, reveal proof, show a reaction, or follow the decision as the story calls for it. Keep direction and a recognizable landmark across cuts. Use roughly 2–4 seconds as a starting point. Mark the first move, hand or foot contact, and recovery inside the shot. Mark narration emphasis words (`**WORD**`) and sync sound to contact frames.
 
-### Shot or action name
+Give story-critical changes their own readable beat. For example, show a running motor coast to a stop, then show what that changes in the water and how the lead reacts. Hold on a clue or reveal long enough to read it at phone size.
 
-- **Viewer takeaway** — The one action or reaction that must read on mute.
-- **Timing** — Episode time range, frame rate, and key frames or timestamps. Say whether frame numbers refer to the shot or the episode.
-- **Staging and reference** — Camera preset from `tools/blender-rig/cameras.json` ([8-angle sheet](../assets/series-lead/angles-sheet.png): `side`, `3q-front`, `3q-back-ots`, `low-24mm`, `high-cornered`, `overhead`, `pov-arms`, `pov-peek`, `floor-level`, `cctv-wide`), action preset from `actions.json` ([18-action sheet](../assets/series-lead/universal-actions-sheet.png)), lighting mood from `lighting.json`, 3-depth-plane staging ([framing cheat sheet](../assets/series-lead/framing-cheatsheet.png)), and hand/face references ([universal 3D hands](../assets/series-lead/hands/universal-hands-sheet.png), [face angles](../assets/series-lead/face-angles.png)). In a saved episode plan, prefix those paths with `../../`.
-- **Pose reference search** — Record the source for each distinct action, the camera angle and action phase it shows, and the detail to check. If the shared references lack a match, inspect a real photo or clip, or record a local reference. Note how the shot adapts the reference to its prop, angle, and contact.
-- **Contact and continuity** — Which part supports the body, which parts meet, the pickup and release points, and where props settle. Record the pose, expression, and prop state on either side of a cutaway where applicable.
+| Time | Layer & Tech | Camera Angle, Move & Purpose | Visible Action & Contact | What the Audience Learns | Synced Narration & Sound Cues |
+| --- | --- | --- | --- | --- | --- |
+| `0:00–0:04` | Roulette intro in SVG | Reel spins and stops | The threat and role land | Who the lead faces tonight | Narration hook, lever, reel lock |
+| `0:04–` | | | | | |
 
-| Time or frame | Pose and direction | Contact, weight, and visible response |
-| --- | --- | --- |
-| | Starting pose and anticipation | |
-| | First contact and weight transfer | |
-| | Strongest action or reaction and hold | |
-| | Release and settled pose | |
+## Character Views and Movement Proofs
 
-- **Pass on mute** — Two or three visible conditions at phone size. Describe the defect that would trigger a retry.
-- **Preview and result** — Record the key-pose check, render command or review reel timestamp, clip path, and pass or revise result. For a retry, record the first frame or time range that failed and what changed.
+After the shot list, identify the drawings and poses it requires. Consider full-face front for a threat reveal, overhead for routes or scale, profile for contact, and three-quarter or rear views for direction and follow-through. Match anatomy, proportions, markings, prop placement, and lighting across views.
 
-## Assets and render
+| Shot or beat | Character and required view | Drawing or pose needed | Continuity or contact to verify |
+| --- | --- | --- | --- |
+| | | | |
 
-- Free local tools and fallback if a tool or model is unavailable
-- Reuse the [articulated series lead](../assets/series-lead/README.md) ([3-view turnaround](../assets/series-lead/reference-sheet.png), [8-angle perspective sheet](../assets/series-lead/angles-sheet.png), [universal actions](../assets/series-lead/universal-actions-sheet.png), [universal 5-finger hands](../assets/series-lead/hands/universal-hands-sheet.png), [special infected 3D cast](../assets/series-lead/infected-sheet.png), [front reactions](../assets/series-lead/reactions-front.png), [side reactions](../assets/series-lead/reactions-side.png), [face angles](../assets/series-lead/face-angles.png), [framing cheat sheet](../assets/series-lead/framing-cheatsheet.png), and [hybrid seam check](../assets/series-lead/hybrid-seam-check.png)). In an episode plan, prefix those paths with `../../`. Record the rig (`--rig`), camera preset, action/hand-pose preset, lighting mood, expression keys (`head-*`), and any outfit or condition changes.
-- OpenToonz cutout layers, shot pose tracks, and how the episode render command calls the shared renderer for the preview and final
-- Short action previews and optional review reel. Start with roughly 3–5 previews of 2–6 seconds for a minute-long episode.
-- Remotion edit manifest, clean picture master, local audio, and caption cue file
-- Episode-specific art or clips, with prompts or source references
-- Narration and sound files
-- Two opening reads and the chosen take, with notes on delivery and timing
-- Model and third-party asset licenses and any required attribution
-- Render command or project entry point
+For each major change of pace or direction, mark the approach, planted foot or prop contact, weight shift, and recovery. Test the starts and stops along with the body of the movement. Keep feet and hands attached to their set anchors through camera cuts.
 
-## Review and delivery
+---
 
-- [ ] The opening sets up the premise, the main event happens on screen, and the ending answers the opening question.
-- [ ] The opening voice audition gives the hook, impact, and first explanation distinct delivery.
-- [ ] The early preview makes anticipation, impact, reaction, and the first consequence readable at phone size on mute.
-- [ ] Supporting feet and hands hold through contact. Skids and releases are intentional, and the torso and limbs show the weight shift and recovery.
-- [ ] Compared key poses at the shot angle against the recorded references. Rechecked any redrawn silhouettes and contacts in motion at phone size.
-- [ ] Inspected the key poses, then checked the motion briefs in silent phone-size previews with captions off. Rerendered failed ranges and recorded the results before full assembly.
-- [ ] With sound on, the opening performance, cuts, captions, and effects land on the intended beats.
-- [ ] In the local edit timeline, the cut, impact sound, and caption emphasis land on the intended frames.
-- [ ] Each consequence is visible on the character at phone size with the sound off and captions ignored. Visible damage and reactions carry across cutaways.
-- [ ] For a long episode, the rough cut was reviewed end to end before detailed animation. The viewpoint handoffs read, every chapter changes the situation, and the closing cue connects to the opening or an earlier clue.
-- [ ] Viewpoint changes, narration pauses, and the ending cue serve the story, using the Nightmare Roulette study as the editing reference.
-- [ ] Final export plays at the planned aspect ratio and runs within the chosen format. Shorts run 45–90 seconds. Long episodes run 3–5 minutes.
-- [ ] Narration is clear, effects are balanced, and captions match the final audio.
-- [ ] Captions read at phone size and clear the action and platform controls.
-- [ ] Social post copy matches the verified export and includes any required credits.
+## Shared Components & Reusable Assets
 
-**Opening preview path and review notes:**  
-**Verified export path:**  
-**Review notes:**
+List any new reusable components to add under `assets/stickman/` so future episodes build faster:
+- **Stickman expressions / outfits / props:**
+- **2.5D SVG / Three.js environments:** For each main set, note the landmark, foreground geometry, floor and wall materials, light sources, and the angles that reuse the set. See [rich 3D backgrounds](../../references/long-form-camera-voice/README.md#build-rich-3d-backgrounds).
+- **Atmosphere & SVG draw-on clues:**
 
-## Social post copy
+---
 
-**Post caption** — Write a ready-to-paste one-line hook that names the premise. This goes in the social post.
+## Audio & Render Pipeline ($0 Local Stack)
 
-**Description** — In one to three sentences, say what the episode follows and give viewers a reason to watch. Mark fictional scenarios where context matters. Use language that matches the final cut and include any relevant source links or required credits. Keep the payoff for the video when possible.
+- **Voice:** Local Chatterbox Nano (`%LOCALAPPDATA%\AIShortVideos\chatterbox\`) → `assets/voice.wav` + `assets/captions.json`
+- **Foley & Room Tone:** Record practical actions and locations or source licensed recordings. Keep the source, license, and required credits with the episode.
+- **Score:** Spot rises, releases, and drops separately from room tone. Keep the score as its own source before mixing with local FFmpeg.
+- **Composition & Render:** Local Remotion (`tools/remotion/`) + React SVG / `@remotion/three` → `exports/<episode-slug>.mp4`
+- **Google Drive Backup:** `node tools/gdrive-sync.mjs episodes/<episode-slug>/exports/<episode-slug>.mp4`
 
-**Tags and hashtags** — Use `#WhatHappensNext` and a short set of episode-specific tags. Give plain keywords when an upload form uses a separate tag field.
+---
 
-**Platform-specific copy** — Add a labeled variant when the title, caption, description, or tag field needs different text for a requested platform.
+## Review & Delivery Checklist
+
+- [ ] Roulette intro (0:00–0:04) is punchy, readable at phone size, and lands cleanly on the episode's slot.
+- [ ] Early 15–20 s opening preview inspected on mute and with sound before rendering the full episode.
+- [ ] A 6–10 s rough cut of the hardest scare reads muted at phone size. The goal, disruption, reaction, and next move are visible at normal speed.
+- [ ] The encoded preview includes clear narration, timed captions, a location bed, and audible story foley. The final mix has measured loudness and peak headroom.
+- [ ] At ordinary phone volume with captions hidden, the selected read is understandable, the cue count is clear, and the score yields at the reveal.
+- [ ] The face remains shaded and readable in an opening frame, a middle proof or reaction frame, and the final close-up.
+- [ ] For new or revised art, both arms read in front view. Check overlap in three-quarter view and verify a straight-limb step and reach at phone size.
+- [ ] On mute, the goal, key action, and consequence of each scene are visible. Every location changes the lead’s options or what the audience knows.
+- [ ] The hardest 2D action reads from two angles. Feet and hands stay attached to the set through camera motion, and foreground objects hide and reveal the right parts of the character.
+- [ ] At normal playback speed, urgent moves resolve quickly and each footfall or prop contact reads clearly.
+- [ ] Camera moves follow an action or reveal information. Locked shots give a contact, reaction, or suspense cue time to read.
+- [ ] Stickman silhouettes, expressions, and SVG clue cutaways read clearly at phone size on mute.
+- [ ] Sound cues (whispers, knocks, alarms, silence drops) hit exact visual frames; narration stays clear in the mix.
+- [ ] Bold white captions with red/yellow emphasis are synced to final audio and clear of platform UI controls.
+- [ ] Verified H.264/AAC MP4 uploaded to Google Drive and logged in [EPISODES.md](../../EPISODES.md).
+
+- **Opening preview path**
+- **Hardest scare test path and time range (6–10 s)**
+- **Verified export path**
+- **Review notes**
+
+---
+
+## Social Post Copy
+
+- **Post caption:** (1-line hook naming the roulette slot)
+- **Description:** (1–2 sentences + comment prompt like *"Comment what slot should be on the roulette next!"*)
+- **Tags / Hashtags:** `#WhatHappensNext #StickmanHorror #DeathRoulette` + episode tags

@@ -6,10 +6,14 @@
     "render": "remotion render timeline.jsx"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "4.0.545",
     "@remotion/media": "4.0.545",
+    "@remotion/three": "^4.0.547",
+    "gsap": "^3.15.1",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "remotion": "4.0.545"
+    "remotion": "4.0.545",
+    "three": "^0.187.0"
   }
 }

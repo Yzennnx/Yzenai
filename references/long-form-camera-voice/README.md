@@ -13,6 +13,8 @@ Production guide for 45–90-second shorts and 3–5-minute episodes of *What Ha
 
 ## Build the scene before choosing the angle
 
+For each scare, write what the lead wants, what they expect will work, what breaks that expectation, and their next decision. In the shot list, fill in what the audience learns before naming an angle. A new camera position earns its place when it shows a new fact, makes a physical action legible, or lets a specific suspense cue build.
+
 Start with a simple overhead map showing the lead, the important objects, the direction of travel, and where each camera sits. Label one or two landmarks that survive the cut. In the reference, road markings, lamps, and the crossing pole orient us from across-road, side, high, and rear views. Our scene can use its own fixed landmarks, such as a handrail, numbered doors, or a cracked tile.
 
 | Camera mode | Use when | Continuity check |
@@ -29,10 +31,10 @@ A practical sequence is **place → notice → proof → reaction → new action
 
 ## Zooming, looking-around POV, and intensifying motion
 
-Apply these camera and motion-intensification techniques from the [Nightmare Roulette study](source-study.md#zooming-looking-around-pov-and-intensifying-motion) to original scenes using our **Hybrid 3D-to-2D Camera Rig** ([tools/blender-rig/cameras.json](../../tools/blender-rig/cameras.json), [8-angle sheet](../../assets/series-lead/angles-sheet.png), [3-depth-plane framing cheat sheet](../../assets/series-lead/framing-cheatsheet.png), [5-finger POV hands](../../assets/series-lead/hands/universal-hands-sheet.png)) paired with our 2D [face tilts and gazes](../../assets/series-lead/face-angles.png):
+Apply these camera and motion-intensification techniques from the [Nightmare Roulette study](source-study.md#zooming-looking-around-pov-and-intensifying-motion) to original scenes using our **Stickman Horror Studio** pipeline ([.agents/skills/stickman-horror-studio/SKILL.md](../../.agents/skills/stickman-horror-studio/SKILL.md) — 2D SVG `<Stickman />` + 2.5D SVG parallax & stylized Three.js `@remotion/three` environments in Remotion):
 
-- **Rule of 3 Depth Planes:** Stage almost every non-close-up shot with **Foreground (dark/soft doorframe, pillar, locker slats, bed skirt)** + **Midground (Lead from `lead-rig.blend`)** + **Background (perspective-matched 2D room snapped to `--export-guide`)** to eliminate flat 2D staging.
-- **Expanded 10-Camera Preset Vocabulary (`cameras.json`):** Use `3q-front` (diagonal walk/approach) and `3q-back-ots` (cheek/jaw + shoulder corridor depth) as primary storytelling workhorses alongside `low-24mm`, `high-cornered`, `overhead`, `pov-arms`, `pov-peek`, `floor-level`, `cctv-wide`, and `side` — never falling back to repetitive side-only staging.
+- **Rule of 3 Depth Planes:** Stage almost every non-close-up shot with **Foreground (dark foliage, doorframe, pillar, or soft vignette)** + **Midground (2D SVG `<Stickman />`)** + **Background (layered 2.5D SVG parallax or low-poly Three.js corridor/bridge/street with fog & glowing lights)** to eliminate flat staging.
+- **Viewpoint Variety (3rd-Person → 1st-Person POV → Reaction Close-Up):** Alternate between wide/medium 2.5D establishing shots, first-person Three.js/SVG POV discoveries (looking down a bridge, hallway, or prop), SVG stroke draw-on clue inserts, and tight stickman horror close-ups.
 
 - **Zoom grammar (give every zoom a story job):**
   - *Stepped push-in cuts:* Step from wide → medium → tight ECU across 2–4 cuts as the narrator names escalating details, closing physical distance on each noun.
@@ -48,6 +50,35 @@ Apply these camera and motion-intensification techniques from the [Nightmare Rou
   - *Foreground parallax wipes:* Pass dark poles, doorframes, or pillars *in front of* the lead faster than the background during walks and sprints to amplify speed.
   - *Rhythmic POV beat cuts:* Compress urgent travel or lockdown sequences into crisp ~1-second tactile POV inserts (`door lock → light switch → brace/shield`) locked to hard foley snaps.
   - *Full-extension arcs on forceful strikes:* Straighten the striking arm cleanly through the impact arc (e.g., 1-handed melee `slash`) before snapping back into guard, paired with a brief impact shake or punch-in.
+
+## Build rich 3D backgrounds
+
+- Start with the route the lead takes and one landmark the viewer can track across camera angles. Give the set a foreground obstruction, a clear plane for the action, and a background that shows where the space continues. Use real geometry for doorframes, counters, stairs, and other shapes the character moves behind or interacts with.
+- Give each location a distinct palette and surface treatment. Use subtle texture on walls and floors, readable material differences on key props, and light motivated by visible lamps, signs, windows, or machinery. Use contact shadows where feet or props meet surfaces and keep enough contrast around the shaded SVG characters to read their faces and poses on a phone.
+- Plan one detail per location that earns a close-up, such as a rail vibrating or a wet shoe landing on a stripe. Use the wide views to emphasize distance, cover, and paths through the set. Reserve the killer's clearest silhouette or face detail for the reveal that needs it.
+- Preview a wide view and a second angle or short camera move from the same set. Check that the landmark stays recognizable, nearer objects move faster across the frame, and characters pass behind foreground geometry at the right depth. Use layered SVG for simpler inserts and close-ups.
+
+## Stage 2D action in a 3D set
+
+**Write the route into the story.** Start with the lead's destination, what blocks the direct route, and which obstacle or prop creates another option. Give the killer a simple move that changes what the lead can see or reach. A bay divider can hide the killer, a rail can funnel the lead toward its end, and a service door can offer an exit the killer watches.
+
+**Map both performances.** Sketch the floor plan with entries, exits, elevations, sightlines, and where the lead and killer stand when the scene turns. Mark the character's direction of travel and the objects they touch. Block with 3D boxes and a few expressive 2D poses. For each urgent move, time the anticipation, contact or weight transfer, and recovery inside the shot. A killer can wait in cover and move abruptly into view while the lead uses a fuller sequence of poses to respond.
+
+**Keep the characters attached to the set.** Place feet, hand targets, and prop pivots in set coordinates. Project those anchors through the same camera used by the environment when compositing the 2D rigs. Scale the character from the camera view at its position. Keep a support foot fixed in the set until it lifts, and keep a grasping hand on the handle as the handle moves. Use contact shadows and the set's foreground geometry or a matching mask to hide the appropriate parts of the silhouette. Pick authored front, three-quarter, side, or rear poses as the view changes. Reframe or cut when the camera move outruns the available pose views.
+
+**Choose angles by what changes on screen.**
+
+| Angle | Use it to show | Check on the cut |
+| --- | --- | --- |
+| Establishing wide or overhead | The destination, route, and threat's position relative to the lead. | Keep a recognizable landmark and clear travel direction. |
+| Side or three-quarter action | Weight transfer, a fast dodge, or a hand working a prop. | Both the approaching pose and the contact should read. |
+| Tracking or dolly | A route through the set, or a reveal as a wall, post, or other obstruction clears. | Character scale, planted feet, and overlap should behave as the camera moves. |
+| POV or detail | A latch, blocked exit, or threat the lead can now see. | Match the sightline, hand, and prop state in the surrounding shots. |
+| Locked frame or reaction | A threat entering the frame, a change in distance, or the lead deciding what to do. | Hold long enough to read the change and move on once it lands. |
+
+**Review before committing.** Cut 6–10 seconds around the hardest scare with simple set geometry, light values, and the actual 2D rigs. Include the setup and response as well as the contact. At phone size and normal speed, watch muted and check where the lead is going, what stops them, when they notice, and what they do next. Scrub the contact from two angles to check planted feet, hands, and foreground overlap. Fix the geography, camera, or pose before adding materials and lighting. Then align the recorded cue and narration to the picture and check again in the rough cut.
+
+**Example from the car wash.** A wide angle establishes the catwalk, guide rail, and service exit. The Stalker takes one step from behind a bay post, blocking the straight approach. A low three-quarter angle shows the Runner plant a foot, lean into the turn, and run around the end of the rail. A close-up shows the service handle turn before the wide shows the Runner cross the threshold. Build each move from straight-limb swings. Use the set and camera to make the change of direction read.
 
 ## Pace the story
 
@@ -97,9 +128,9 @@ Write a simple sound cue list with the on-screen trigger, frame, and intended ro
 ## Production and review
 
 1. **Outline, map, and storyboard.** Identify the first event, each new question, and the payoff. Use an overhead map and annotate the first-person camera, third-person reset, eye direction, and visible anchors at each switch.
-2. **Time the voice.** For a short, verify the timed shot list and the opening preview. For a long episode, build a full-length rough cut with key poses, simple movement, and scratch or selected narration. Watch from the opening through the payoff and time the chapters before rendering detailed animation.
-3. **Preview the difficult ranges.** Make key-pose stills and short, silent clips for the major body actions, prop contacts, viewpoint handoffs, and payoff. Use 2–6 seconds where each action fits. Budget by the number of difficult beats and combine adjacent actions in a labeled local reel where useful. A range with a deliberate hold can be longer.
-4. **Build with the existing local tools.** Pose the shared lead in OpenToonz and use original environments and props in the browser composition. Break complex motion into short ranges for review. Put the planned duration, shot boundaries, local audio, and timed caption cues into the episode's Remotion manifest. Keep the $0 local workflow and use FFmpeg for the mix, technical checks, and any documented fallback.
+2. **Test the hardest scare.** Review the 6–10 second blocking cut before polishing the set or committing final narration timing. Use shorter key-pose or motion tests to isolate a contact or viewpoint handoff when needed.
+3. **Time the voice.** For a short, verify the timed shot list and the 15–20 second opening preview with narration, captions, and sound. For a long episode, build a full-length rough cut with key poses, simple movement, and scratch or selected narration. Watch from the opening through the payoff and time the chapters before rendering detailed animation.
+4. **Build with the existing local tools.** Pose the shared SVG lead in Remotion and use original environments and props. Break complex motion into short ranges for review. Feed the mixed local audio and timed captions into the episode composition. Use FFmpeg to check audibility, levels, and technical delivery. Review the [La Llorona study](la-llorona-study.md) for the face palette, proof inserts, and sound-led holds.
 5. **Check the final format.** Use the reference aspect ratio of 9:16 by default and record the intended aspect ratio in the plan. On mute at phone size, check that viewers can identify where the lead is, whose eyes they are looking through, which prop matters, and what changed. With sound, check that lines, effects, pauses, and captions line up. Review the whole cut again after a timing change at a chapter boundary or payoff.
 
 The workflow and episode template link this guide so future episodes can follow the same process. The source excerpts and overviews are local study assets. Use original shots and characters in exported episodes.
