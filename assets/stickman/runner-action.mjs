@@ -26,6 +26,17 @@ const rightSteps = [
   [11.21,11.53,-.36,15], [11.82,12.04,-1.19,20], [12.28,12.60,-2.15,20],
   [12.95,13.24,-2.84,15],
 ];
+const walkPath = [
+  [.86,-2.20,0],[1.31,-2.03,.67],[1.75,-1.67,.91],[2.18,-1.25,.99],
+  [2.61,-.82,.99],[3.04,-.40,.97],[3.47,-.01,.63],[3.94,.18,0],
+];
+const walkLeft = [
+  [.89,1.31,-1.85,9],[1.84,2.18,-1.02,10],
+  [2.69,3.04,-.17,10],[3.55,3.94,.093,6],
+];
+const walkRight = [
+  [1.39,1.75,-1.45,9],[2.26,2.61,-.60,10],[3.12,3.47,.37,9],
+];
 
 function deckPosition(t, path) {
   if (t <= path[0][0]) return path[0][1];
@@ -52,6 +63,25 @@ function shoe(t, x, steps) {
     if (t < land + .07) return {x, y: -4, roll: -15 * (1 - between(t, land, land + .07))};
   }
   return {x, y: -4, roll: 0};
+}
+
+export function runnerWalk(t,unit) {
+  const x = deckPosition(t,walkPath);
+  const feet = [shoe(t,-2.42,walkLeft),shoe(t,-2.01,walkRight)];
+  const active = ease(t,.89,1.32)*(1-ease(t,3.39,3.96));
+  const step = (t-1.31)/.432;
+  return {
+    x, walking:true,
+    feet:feet.map((foot,i)=>({
+      x:(foot.x-x)/unit,y:foot.y,roll:.54*foot.roll,
+      lane:.123*ease(t,i ? 1.39 : .89,i ? 1.75 : 1.31),
+    })),
+    hipY:-80-active*(1.65-.95*Math.cos(2*Math.PI*step)),
+    sway:.015*active*Math.cos(Math.PI*step),
+    lean:active*(.70+.45*Math.sin(2*Math.PI*step)),
+    armDrive:.44*active,
+    swing:(feet[0].x-feet[1].x)*42,
+  };
 }
 
 export function runnerAction(t, unit) {

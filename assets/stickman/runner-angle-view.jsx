@@ -1,5 +1,5 @@
 import React from 'react';
-import {RunnerArm} from '../../assets/stickman/Stickman.jsx';
+import {RunnerArm} from './Stickman.jsx';
 
 const ink = '#101820';
 const pair = point => `${point.x},${point.y}`;

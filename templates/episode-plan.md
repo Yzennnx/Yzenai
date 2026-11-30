@@ -16,6 +16,8 @@
 
 **Character construction:** For a new or revised rig, link a pivot diagram, silhouette, and dressed proof. Use straight shoulder-to-wrist and hip-to-ankle limbs. Note the sleeve draw order and the step or reach to check.
 
+**Character approach:** Choose authored 2D views or a stylized 3D model after reading the whole shot list. Link the saved design and list the camera angles and physical contacts the episode needs. See the [workflow and design proofs](../../WORKFLOW.md#reuse-the-designs).
+
 **Sound continuity:** Record each location bed, the sound that returns at the payoff, and where score yields to proof cues. Use the [horror scene and audio production plan](../../references/long-form-camera-voice/audio-production-plan.md) for scene writing, direction, and asset sourcing.
 
 **Audio proof:** Pick a 15–20 second range for a new voice or score direction. List what the audience must hear with captions hidden.
@@ -39,6 +41,8 @@ Read the story in order. Each consequence should change the next choice, the aud
 
 Write one row per scene before planning shots. State the lead's goal and what they expect to work. Specify the killer's move or visible change that breaks that expectation, how the lead notices, and what they decide to do next. Mark the sound or image that will return at the payoff.
 
+Read the scenes aloud in order. If the lead keeps losing exits, give each attempt a different result that changes what they know or what they can do. Test the opening, the discovery, and the payoff in a rough cut through the ending before polishing the shots.
+
 | Time and location | Lead's goal and visible action | Killer action and what changes | Evidence the lead can act on | Decision that causes the next scene |
 | --- | --- | --- | --- | --- |
 | | | | | |
@@ -47,7 +51,7 @@ Write one row per scene before planning shots. State the lead's goal and what th
 
 ## 3D Set and Action Blocking
 
-For each major location, sketch the entry, goal, alternate route, cover, killer's position, and camera side. Mark where the set changes the lead's options. Plan one recognizable landmark, a distinct palette, a foreground object that can hide or reveal action, and a prop detail that earns a close-up. Block the hardest scare with simple 3D geometry and the actual 2D poses before final narration timing. See the [2D and 3D staging guide](../../references/long-form-camera-voice/README.md#stage-2d-action-in-a-3d-set).
+For each major location, sketch the entry, goal, alternate route, cover, killer's position, and camera side. Mark where the set changes the lead's options. Plan one recognizable landmark, a distinct palette, a foreground object that can hide or reveal action, and a prop detail that earns a close-up. Block the hardest scare with simple geometry and the selected character design before final narration timing. See the [staging guide](../../references/long-form-camera-voice/README.md#stage-2d-action-in-a-3d-set).
 
 | Set and landmark | Lead and killer routes | Obstacle, prop, or sightline that changes the scene | Foot and hand contacts | Two angles to preview |
 | --- | --- | --- | --- | --- |

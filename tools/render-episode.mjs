@@ -3,7 +3,7 @@
  * Universal Stickman Horror Studio episode renderer.
  *
  * Usage:
- *   node tools/render-episode.mjs <slug> [--preview] [--composition=<id>] [--entry=<path>]
+ *   node tools/render-episode.mjs <slug> [--preview] [--composition=<id>] [--entry=<path>] [--gl=angle]
  *
  * Looks for an episode entry file in order:
  *   1. --entry=<path>
@@ -26,9 +26,10 @@ const slug = args.find((a) => !a.startsWith('--'));
 const isPreview = args.includes('--preview');
 const compFlag = args.find((a) => a.startsWith('--composition='));
 const entryFlag = args.find((a) => a.startsWith('--entry='));
+const glFlag = args.find((a) => a.startsWith('--gl='));
 
 if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*$/.test(slug)) {
-  console.error('Usage: node tools/render-episode.mjs <slug> [--preview] [--composition=<id>] [--entry=<path>]');
+  console.error('Usage: node tools/render-episode.mjs <slug> [--preview] [--composition=<id>] [--entry=<path>] [--gl=angle]');
   process.exit(1);
 }
 
@@ -96,6 +97,7 @@ const cliArgs = [
   '--crf=18',
   '--ask-ai=false',
 ];
+if (glFlag) cliArgs.push(glFlag);
 
 if (existsSync(assetsDir)) {
   cliArgs.push(`--public-dir=${assetsDir}`);

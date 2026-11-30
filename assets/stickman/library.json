@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "studio": "Stickman Horror Studio",
   "roster": "assets/stickman/roster.json",
   "sfxManifest": "assets/sfx/manifest.json",
@@ -38,8 +38,38 @@
       "name": "AtmosphereOverlay",
       "path": "assets/stickman/AtmosphereOverlay.jsx",
       "description": "Shared CaptionTrack, Fireflies, Vignette, and EyelidBlink atmospheric compositing layers."
+    },
+    {
+      "name": "Runner3D",
+      "path": "assets/stickman/runner-3d.js",
+      "description": "Stylized Three.js Runner with tailored blazer, small angular head, gaze, expressions, and world-space step and prop poses."
+    },
+    {
+      "name": "Leviathan3D",
+      "path": "assets/stickman/leviathan-3d.js",
+      "description": "Armored aquatic threat with an angular skull, tall shoulder, recessed eyes, articulated body and directional wake."
+    },
+    {
+      "name": "ShadowMan",
+      "path": "assets/stickman/shadow-man.jsx",
+      "description": "Authored 2D front, side and rear designs with prop and foot contact pose inputs."
+    },
+    {
+      "name": "RunnerAngleView",
+      "path": "assets/stickman/runner-angle-view.jsx",
+      "description": "Projected 2D Runner art for side, rear, front three-quarter, and overhead views."
     }
   ],
+  "motion": {
+    "catwalkExample": "assets/stickman/runner-action.mjs",
+    "worldSpaceFootPlacement": "assets/stickman/walk-blocking.js"
+  },
+  "sets": {
+    "intakeBasin": "assets/sets/intake-basin.js",
+    "waterworksGalleryAndRoof": "assets/sets/waterworks-gallery.js",
+    "animatedWater": "assets/sets/basin-water.js"
+  },
+  "workflow": "WORKFLOW.md",
   "poses": [
     "idle",
     "walk",
@@ -67,6 +97,7 @@
     "security"
   ],
   "pipelineScripts": {
+    "designProof": "tools/render-design-proof.mjs",
     "voice": "tools/generate-voice.py",
     "mixAudio": "tools/mix-audio.py",
     "renderEpisode": "tools/render-episode.mjs",

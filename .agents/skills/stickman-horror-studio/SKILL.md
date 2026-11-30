@@ -1,15 +1,15 @@
 ---
 name: stickman-horror-studio
-description: Build fast, bug-free 2D SVG stickman horror & What-If episodes in the @sana.animations / Nightmare Roulette style using Remotion + SVG/GSAP + Three.js (@remotion/three) on a $0 local stack. Use whenever designing, rigging, staging, or rendering a stickman episode, 2.5D horror environment, or kinetic caption timeline.
+description: Build stylized horror and What-If episodes using Remotion, SVG, and Three.js on a free local stack. Use when writing scenarios, designing or rigging 2D or 3D cast, staging action, directing sound, or rendering a studio episode.
 ---
 
-# Stickman Horror Studio (2D Characters in 3D Sets)
+# Stickman Horror Studio
 
-Produce crisp, atmospheric **@sana.animations / Nightmare Roulette–style** animated What-If and horror shorts (9:16 vertical `1080×1920` or 16:9 widescreen `1920×1080`, 30 fps) with **zero 3D human-rig bugs** and **fast local rendering** using React + Remotion + SVG + `@remotion/three` + FFmpeg.
+Follow the [production workflow](../../../WORKFLOW.md) for the story and shot order, shared assets, proof commands, and delivery. Use the [asset inventory](../../../assets/stickman/library.json) to find the 2D cast, stylized Three.js rigs, and set modules. Default to vertical `1080×1920` at 30 fps.
 
-## Core Architecture (Why This Beats Heavy 3D Human Rigs)
+## Core Architecture
 
-1. **Character Layer — Pure 2D Vector SVG Stickman (`<Stickman />`):**
+1. **Character layer:** Choose authored 2D SVG views or a stylized 3D rig after scanning the shot list. Test the 3D Runner and Leviathan with `node tools/render-design-proof.mjs runner` and `node tools/render-design-proof.mjs leviathan`. For SVG:
    - **Head:** Shaded white/cream circle (`radialGradient` shadow rim + `#111820` `4px` stroke), optional iconic cap/hair/hood.
    - **Face:** Minimalist high-contrast expressions (`neutral`, `alert`, `dread`, `panic`, `shock`, `determined`, `sweat`) using crisp dot/oval eyes, tilted eyebrows, clean mouth shapes, and animated sliding sweat drops.
    - **Torso & Outfit:** Clean geometric rounded-rectangle jacket/pajama/shirt with stripes or collar + tie so the silhouette is instantly recognizable at phone size.
@@ -39,7 +39,7 @@ Produce crisp, atmospheric **@sana.animations / Nightmare Roulette–style** ani
 ## 6-Step Connected Studio Loop
 
 1. **Pick Roster & Write the Scenario:** Name the killer and survivor role from `assets/stickman/roster.json` and describe the killer’s signature action. Use the [scenario section of the episode template](../../../templates/episode-plan.md#scenario-before-shot-planning) to write the lead’s urgent objective, how they discover the threat’s behavior, the risky choice they make with that knowledge, and the setup that determines the ending. Read the story through before blocking.
-2. **Plan, Block & Script:** Write `episodes/<slug>/plan.md`, rough out the key movement with placeholder 3D geometry and 2D poses, then time the narration, emphasis words, and SFX cues in `episodes/<slug>/script.json`.
+2. **Plan, Block & Script:** Write `episodes/<slug>/plan.md`, watch a rough cut through the ending, and test the key movement from two angles with the chosen rig. Time narration, emphasis, and sounds in `episodes/<slug>/script.json`.
 3. **Voice & Captions:** Run `python tools/generate-voice.py <slug>` → `episodes/<slug>/assets/voice.wav` + `captions.json`.
 4. **Mix Audio:** Run `python tools/mix-audio.py <slug>` → `episodes/<slug>/assets/master-audio.wav`.
 5. **Build & Preview:** Assemble `episodes/<slug>/episode.jsx` from `assets/stickman/library.json` components and run `node tools/render-episode.mjs <slug> --preview`. Include the local voice, timed captions, ambience, and story foley in an episode preview. Review the encoded sound for audibility and the opening, midpoint, and ending pictures at phone size for face color and continuity.

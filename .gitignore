@@ -6,3 +6,8 @@
 # Blender backups & temporary 3D render frames
 *.blend1
 hybrid-preview-3d/
+
+# Local render caches and generated design proofs
+/.cache/
+/.remotion/
+__pycache__/
