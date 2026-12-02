@@ -1,16 +1,22 @@
-# Remotion editing
+# Local Remotion project
 
-Use the [official Remotion Best Practices skill](https://github.com/remotion-dev/skills/tree/main/skills/remotion-best-practices) when building or revising an edit. This project uses the local Remotion free license for eligible individual and small-team use. The timeline uses existing local captions and audio. [License FAQ](https://www.remotion.dev/docs/license/faq)
+Install the pinned editor packages from the repository root:
 
-Restore the pinned editor packages with `npm ci --prefix tools/remotion` when setting up a new checkout. Commands below run from the project root.
-
-1. Finish the character performance in [OpenToonz](../opentoonz/README.md) and composite picture in the browser. Render a caption-free 1080 × 1920, 24 fps master to `episodes/<slug>/assets/remotion-picture.mp4`. The master can carry the FFmpeg audio mix, or the manifest can name a separate local audio file.
-2. Add `episodes/<slug>/remotion-edit.json`. Give the edit a `duration` in seconds, a local `captionsFile` with the episode's existing `start`, `end`, `text`, and `emphasis` cues, and a `shots` array with a `name` and `start` time in seconds for each shot. A shot can set `sourceStart` to take picture from a different point. `topCaptionsFrom` moves captions above action in the lower part of the frame. The optional `picture` and `audio` fields name files relative to the episode's assets folder.
-3. Open Studio to review the cuts, cue timing, and safe area. Edit the manifest to change shot timing and the caption JSON to change cue timing, wording, or emphasis. Rerender the picture master when changing the performance or camera inside a shot.
-
-```powershell
-node tools/remotion/edit.mjs episode-slug --studio
-node tools/remotion/edit.mjs episode-slug
+```bash
+npm ci --legacy-peer-deps --prefix tools/remotion
 ```
 
-The export command writes `episodes/<slug>/exports/<slug>-remotion-revision.mp4`. Verify picture, caption timing, and audio at phone size, then record the verified path in the episode plan.
+Use a local Chromium-compatible browser. Set `BROWSER_BIN` to its executable path if discovery cannot find it. This project uses the Remotion free license for eligible individuals and small teams. [License terms](https://www.remotion.dev/docs/license)
+
+| Task | Command from the repository root |
+| --- | --- |
+| Open the containment proofs in Studio | `npm run studio --prefix tools/remotion` |
+| Render the approved containment review proof | `node episodes/containment-window/render.mjs` |
+| Render the standalone Black Shuck proof | `node episodes/containment-window/render.mjs --black-shuck` |
+| Render the Black Shuck selected roulette | `node episodes/containment-window/render.mjs --black-shuck-roulette` |
+| Render the prior face comparison | `node episodes/containment-window/render.mjs --comparison` |
+| Render the effects-off motion proof | `node episodes/containment-window/render.mjs --blocking` |
+| Preview a new episode | `node tools/render-episode.mjs <slug> --preview --gl=angle` |
+| Render an episode | `node tools/render-episode.mjs <slug> --gl=angle` |
+
+For new episodes, put a Remotion composition in `episodes/<slug>/episode.jsx` and name its composition in `script.json`. Keep captions and the mixed audio under that episode’s `assets/`. The shared [containment scene](containment/index.jsx) builds 3D frames directly from the Remotion frame number. Use [the episode plan](../../templates/episode-plan.md) to record approval, previews, and exports.

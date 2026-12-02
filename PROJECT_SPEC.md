@@ -13,7 +13,7 @@ Built primarily for TikTok, Instagram Reels, Facebook Reels, and YouTube Shorts 
 - **Characters:** Use the shared SVG stickman cast or the saved stylized Three.js rigs. Use authored 2D views for graphic silhouettes and 3D volume for designs that must read across camera angles.
 - **Environments:** Reusable stylized 3D sets in Three.js (`@remotion/three`) for main locations, with layered SVG for simple inserts. The set's routes, obstacles, and sightlines shape the story and the camera.
 - **Motion & Clues:** Stage steps and reaches against real set coordinates. Separate walk, sprint, stop, and pivot timing. Use frame-driven Remotion timing, foot and hand anchors, and SVG stroke draw-on for proof inserts.
-- **Voice & Sound:** Local Chatterbox Nano CPU (`%LOCALAPPDATA%\AIShortVideos\chatterbox`) + local FFmpeg (`%LOCALAPPDATA%\AIShortVideos\ffmpeg-*`) for horror drones, foley, and final audio mixing.
+- **Voice & Sound:** Local Qwen3-TTS VoiceDesign for narrator and MC performances + local FFmpeg (`%LOCALAPPDATA%\AIShortVideos\ffmpeg-*`) for horror drones, foley, and final audio mixing.
 - **Delivery:** H.264 MP4 + AAC stereo audio with burned-in captions, backed up to Google Drive via `tools/gdrive-sync.mjs`.
 
 Follow [WORKFLOW.md](WORKFLOW.md), [AGENTS.md](AGENTS.md), and the [studio skill](.agents/skills/stickman-horror-studio/SKILL.md) for every episode.

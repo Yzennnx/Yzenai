@@ -3,15 +3,17 @@
   "fps": 30,
   "duration": 80,
   "previewSeconds": 18,
-  "pitchSemitones": 0.5,
+  "pitchSemitones": 0,
   "voiceVolume": 2.0,
   "masterPeak": 0.85,
   "lines": [
-    {"at": 4.2, "text": "Replace this line with the opening narration.", "emphasis": []}
+    {
+      "at": 0,
+      "text": "Replace this line with the opening narration.",
+      "emphasis": [],
+      "speaker": "narrator",
+      "direction": "Speak close and conversationally. Give the key word time to land."
+    }
   ],
-  "sfx": [
-    {"id": "lever-pull", "at": 0.33, "volume": 0.6},
-    {"id": "reel-lock-threat", "at": 2.63, "volume": 0.6},
-    {"id": "reel-lock-role", "at": 3.43, "volume": 0.5}
-  ]
+  "sfx": []
 }

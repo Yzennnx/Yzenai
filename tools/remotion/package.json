@@ -2,8 +2,7 @@
   "name": "what-happens-next-editing",
   "private": true,
   "scripts": {
-    "studio": "remotion studio timeline.jsx",
-    "render": "remotion render timeline.jsx"
+    "studio": "remotion studio containment/index.jsx"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

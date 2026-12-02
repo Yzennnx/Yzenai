@@ -1,108 +1,59 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "killers": [
     {
-      "id": "velociraptor",
-      "label": "VELOCIRAPTOR",
-      "threat": "THREAT: EXTREME",
-      "category": "dinosaur",
-      "accent": "#ff9f1c",
+      "id": "shuck",
+      "label": "BLACK SHUCK",
       "safe": false
     },
     {
-      "id": "trex",
-      "label": "T-REX",
-      "threat": "THREAT: EXTREME",
-      "category": "dinosaur",
-      "accent": "#e63946",
+      "id": "tall",
+      "label": "HACHISHAKUSAMA",
       "safe": false
     },
     {
-      "id": "spinosaurus",
-      "label": "SPINOSAURUS",
-      "threat": "THREAT: EXTREME",
-      "category": "dinosaur",
-      "accent": "#2ec4b6",
+      "id": "flatwoods",
+      "label": "FLATWOODS MONSTER",
       "safe": false
     },
     {
-      "id": "titanoboa",
-      "label": "TITANOBOA",
-      "threat": "THREAT: HIGH",
-      "category": "dinosaur",
-      "accent": "#8ac926",
+      "id": "devil",
+      "label": "JERSEY DEVIL",
       "safe": false
     },
     {
-      "id": "skinwalker",
-      "label": "THE SKINWALKER",
-      "threat": "THREAT: EXTREME",
-      "category": "cryptid",
-      "accent": "#dce8f5",
+      "id": "mary",
+      "label": "BLOODY MARY",
       "safe": false
     },
     {
-      "id": "wendigo",
-      "label": "THE WENDIGO",
-      "threat": "THREAT: EXTREME",
-      "category": "cryptid",
-      "accent": "#8ecae6",
+      "id": "horseman",
+      "label": "HEADLESS HORSEMAN",
       "safe": false
     },
     {
-      "id": "weeping-woman",
-      "label": "THE WEEPING WOMAN",
-      "threat": "THREAT: EXTREME",
-      "category": "horror",
-      "accent": "#c7d6e6",
+      "id": "mask",
+      "label": "KUCHISAKE-ONNA",
+      "safe": false
+    },
+    {
+      "id": "moth",
+      "label": "MOTHMAN",
+      "safe": false
+    },
+    {
+      "id": "teke",
+      "label": "TEKE TEKE",
       "safe": false
     },
     {
       "id": "mimic",
       "label": "THE MIMIC",
-      "threat": "THREAT: UNKNOWN",
-      "category": "horror",
-      "accent": "#ff4d6d",
-      "safe": false
-    },
-    {
-      "id": "stalker",
-      "label": "THE STALKER",
-      "threat": "THREAT: EXTREME",
-      "category": "monster",
-      "accent": "#ff3842",
-      "safe": false
-    },
-    {
-      "id": "huntsman",
-      "label": "GIANT HUNTSMAN",
-      "threat": "THREAT: HIGH",
-      "category": "monster",
-      "accent": "#e5383b",
-      "safe": false
-    },
-    {
-      "id": "shadow-man",
-      "label": "THE SHADOW MAN",
-      "threat": "THREAT: EXTREME",
-      "category": "anomaly",
-      "accent": "#adb5bd",
-      "safe": false
-    },
-    {
-      "id": "leviathan",
-      "label": "DEEP LEVIATHAN",
-      "threat": "THREAT: EXTREME",
-      "category": "monster",
-      "accent": "#00bbf9",
       "safe": false
     },
     {
       "id": "safe",
       "label": "EMPTY — YOU SURVIVE",
-      "threat": "SAFE",
-      "category": "safe",
-      "accent": "#f4c430",
       "safe": true
     }
   ],

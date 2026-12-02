@@ -1,13 +1,11 @@
-# Keep motion previews and third-party study media on the production computer.
-/assets/series-lead/anatomy-prototype/*.mp4
+# Local study clips and supporting media
 /references/long-form-camera-voice/excerpts/
 /references/long-form-camera-voice/overviews/
 
-# Blender backups & temporary 3D render frames
-*.blend1
-hybrid-preview-3d/
-
-# Local render caches and generated design proofs
+# Installed tools and reproducible preview intermediates
+/tools/remotion/node_modules/
 /.cache/
 /.remotion/
+/tools/remotion/.remotion/
+/episodes/*/work/
 __pycache__/

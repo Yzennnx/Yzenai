@@ -58,9 +58,9 @@ Write spoken lines in short thoughts. Mark the intention, stress word, start and
 
 Prepare three samples from the same script and picture windows. Include the first discovery, the decision to move, and the apparent relief.
 
-1. Use the current local Chatterbox Nano voice as the baseline. Then audition a directed edit with shorter thought groups, deliberately placed pauses, and two takes of pivotal lines. Compare the reads at the same playback level.
-2. If the studio narrator can record a fresh reference, make a clean, naturally paced take in a quiet room. Use a voice the studio has permission to record and reuse. Compare the current half-semitone lift with unshifted output after the performance works.
-3. If a studio reader is available, record a short directed human take as a second option. Choose one consistent narrator for the episode. Use the local Chatterbox route when a human take is unavailable.
+1. Use the approved local Qwen voice as the baseline. Then audition a directed edit with shorter thought groups, deliberately placed pauses, and two takes of pivotal lines. Compare the reads at the same playback level.
+2. Direct the narrator and MC separately. Write the character’s intention and the change in delivery beside each line. Start at native pitch and use the audition to judge the performance.
+3. If a studio reader is available, record a short directed human take as a second option. Choose one consistent narrator for the episode. Use local Qwen3-TTS VoiceDesign for synthesized takes.
 
 Use the existing `script.json` `at` fields for picture-locked entries. Assemble selected takes before aligning captions. If repeated auditions become slow, extend the local voice tool to regenerate selected lines while keeping their absolute timestamps. Add that change when rehearsing the pilot exposes the need.
 

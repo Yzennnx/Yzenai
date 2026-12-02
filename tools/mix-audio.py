@@ -9,7 +9,7 @@ Reads:
         {
           "duration": 60.0,
           "voiceVolume": 1.0,
-          "bed": { "file": "assets/sfx/roulette-preview-mix.wav", "start": 0.0, "volume": 0.75 },
+          "bed": { "file": "room-tone.wav", "start": 0.0, "volume": 0.75 },
           "sfx": [
             { "id": "lever-pull", "at": 0.2, "volume": 0.9 },
             { "file": "assets/sfx/sub-boom.wav", "at": 2.65, "volume": 1.0 }

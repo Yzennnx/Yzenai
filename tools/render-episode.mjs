@@ -9,7 +9,6 @@
  *   1. --entry=<path>
  *   2. episodes/<slug>/episode.jsx
  *   3. episodes/<slug>/index.jsx
- *   4. tools/remotion/timeline.jsx (when episodes/<slug>/remotion-edit.json exists)
  *
  * Outputs:
  *   episodes/<slug>/exports/<slug>-final.mp4   (default)
@@ -37,7 +36,7 @@ const rootDir = resolve(import.meta.dirname, '..');
 const remotionDir = join(rootDir, 'tools', 'remotion');
 const remotionCli = join(remotionDir, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
 if (!existsSync(remotionCli)) {
-  console.error('Missing Remotion CLI. Install dependencies with: npm ci --prefix tools/remotion');
+  console.error('Missing Remotion CLI. Install dependencies with: npm ci --legacy-peer-deps --prefix tools/remotion');
   process.exit(1);
 }
 
@@ -54,7 +53,6 @@ if (!entryPath) {
   const candidates = [
     join(episodeDir, 'episode.jsx'),
     join(episodeDir, 'index.jsx'),
-    join(remotionDir, 'timeline.jsx'),
   ];
   entryPath = candidates.find((p) => existsSync(p));
 }
@@ -64,8 +62,7 @@ if (!entryPath || !existsSync(entryPath)) {
 }
 
 const scriptPath = join(episodeDir, 'script.json');
-const editManifestPath = join(episodeDir, 'remotion-edit.json');
-const propsPath = existsSync(scriptPath) ? scriptPath : (existsSync(editManifestPath) ? editManifestPath : null);
+const propsPath = existsSync(scriptPath) ? scriptPath : null;
 
 let compositionId = compFlag ? compFlag.slice('--composition='.length) : null;
 if (!compositionId) {

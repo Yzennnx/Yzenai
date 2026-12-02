@@ -5,7 +5,7 @@ description: Build stylized horror and What-If episodes using Remotion, SVG, and
 
 # Stickman Horror Studio
 
-Follow the [production workflow](../../../WORKFLOW.md) for the story and shot order, shared assets, proof commands, and delivery. Use the [asset inventory](../../../assets/stickman/library.json) to find the 2D cast, stylized Three.js rigs, and set modules. Default to vertical `1080×1920` at 30 fps.
+Follow the [production workflow](../../../WORKFLOW.md) for the story and shot order, shared assets, proof commands, and delivery. Use the [asset inventory](../../../assets/stickman/library.json) to find the shared cast, Three.js rigs, sets, and containment roulette. Default to vertical `1080×1920` at 30 fps.
 
 ## Core Architecture
 
@@ -21,11 +21,11 @@ Follow the [production workflow](../../../WORKFLOW.md) for the story and shot or
    - Use SVG `stroke-dashoffset` / GSAP-style draw-on for clues, carvings, phone alerts, maps, and warnings (e.g. bark carving drawing itself line-by-line, wet handprints stamping onto bridge planks, lights snapping off in windows).
 4. **Atmospheric Polish & Captions (Shared Across Every Episode):**
    - Floating glowing fireflies / dust motes, soft radial light pools, dark edge vignette, subtle film grain.
-   - Bold centered white captions with **red or yellow emphasis** on key tension words, timed word-for-word to the local Chatterbox Nano voice track + layered horror SFX & sub-bass drones.
+   - Bold centered white captions with **red or yellow emphasis** on key tension words, timed word-for-word to the local Qwen3-TTS voice track + layered horror SFX & sub-bass drones.
 
 ## Production Rules
 
-- **Budget is $0:** Run 100% locally with Node.js, Remotion, Three.js, Chatterbox Nano CPU, and FFmpeg. No paid cloud APIs.
+- **Budget is $0:** Run 100% locally with Node.js, Remotion, Three.js, Qwen3-TTS VoiceDesign on CPU, and FFmpeg. No paid cloud APIs.
 - **Shot Pacing:** Start with roughly 2 to 4 seconds per shot. Move the camera to follow the action or reveal information. Lock the frame when a planted foot, reaching hand, change in distance, or brief suspense hold needs to read clearly.
 - **Sound-Led Suspense:** Drop music to near-silence before jump beats or whispers; motivate camera turns with off-screen foley (splashes, knocks, sirens, whispers).
 - **Write the Scene, Then Direct the Performance and Sound:** Follow the [horror scene and audio production plan](../../../references/long-form-camera-voice/audio-production-plan.md). Write the lead’s objective, physical action, visible consequence, and next decision before planning the cuts. Give each location a story function. Audition the narrator against picture. Use physical recordings for story contacts, give each location a distinct room bed, and let the key foley play clearly when the scene turns.
@@ -33,14 +33,15 @@ Follow the [production workflow](../../../WORKFLOW.md) for the story and shot or
 - **Give the Killer One Readable Move at a Time:** Check a hold, one foot plant or whole-arm reach, and the consequence. Keep the support boot fixed in the set through the weight shift. In a grip insert, follow the character's attached arm to the contact and match the closed hand to the prop or clothing until release.
 - **Block in the 3D Set Before Polish:** Follow the [2D and 3D staging guide](../../../references/long-form-camera-voice/README.md#stage-2d-action-in-a-3d-set). Map both routes and what the killer can see. Mark foot and hand contacts and which geometry hides or reveals the action. Check the hardest move from two planned angles before detailing the set or committing final narration timing.
 - **Cover the Story in Picture and Sound:** Use the [La Llorona study](../../../references/long-form-camera-voice/la-llorona-study.md) to plan original scenes. Give each cut a new fact, keep three depth planes when the location needs them, and use matching costume accents in POV. Carry a readable face highlight, midtone, and rim into the final close-up. Build in location sound under voice and foley, with intentional drops where the character listens.
-- **Reusable Shared Cast & Inventory:** Always read `assets/stickman/library.json` (shared components `Stickman.jsx`, `SurvivalRoulette.jsx`, `KillerArt.jsx`, `AtmosphereOverlay.jsx`, supported poses, expressions, roles), `assets/stickman/roster.json` (13 killers + runner & 6 fighter classes), and `assets/sfx/manifest.json` (local WAV SFX & 5.5s `roulette-preview-mix.wav`).
+- **Shared Character References:** Check the [character reference library](../../../assets/stickman/characters/README.md), record the version in the plan, and use the [current roster](../../../assets/stickman/roster.json) and [local sound cues](../../../assets/sfx/manifest.json).
+- **Mandatory Detail and Motion Review:** Follow the [visual detail standard](../../../WORKFLOW.md#visual-detail-is-mandatory) for characters, props, and backgrounds, and the [five-pass motion review](../../../WORKFLOW.md#motion-review-and-five-pass-limit) for every action.
 - **Check Character Construction Before Polish:** Review actual front and three-quarter poses as a pivot diagram, a flat silhouette, and finished art. Check that both arms read in front view and that the working arm remains visible in three-quarter view. Verify one step and one reach. If an action needs a deeper pose, move the body, shift the prop, or choose a cut that preserves the contact.
 
 ## 6-Step Connected Studio Loop
 
 1. **Pick Roster & Write the Scenario:** Name the killer and survivor role from `assets/stickman/roster.json` and describe the killer’s signature action. Use the [scenario section of the episode template](../../../templates/episode-plan.md#scenario-before-shot-planning) to write the lead’s urgent objective, how they discover the threat’s behavior, the risky choice they make with that knowledge, and the setup that determines the ending. Read the story through before blocking.
-2. **Plan, Block & Script:** Write `episodes/<slug>/plan.md`, watch a rough cut through the ending, and test the key movement from two angles with the chosen rig. Time narration, emphasis, and sounds in `episodes/<slug>/script.json`.
-3. **Voice & Captions:** Run `python tools/generate-voice.py <slug>` → `episodes/<slug>/assets/voice.wav` + `captions.json`.
+2. **Plan, Get Approval, Block & Script:** Save `episodes/<slug>/plan.md` and record explicit approval before rendering. Then watch a rough cut through the ending, and test the key movement from two angles with the chosen rig. Time narration, emphasis, and sounds in `episodes/<slug>/script.json`.
+3. **Voice & Captions:** Set `speaker` and a short performance `direction` on each line. Run `python tools/generate-voice.py <slug>` → `episodes/<slug>/assets/voice.wav` + `captions.json`.
 4. **Mix Audio:** Run `python tools/mix-audio.py <slug>` → `episodes/<slug>/assets/master-audio.wav`.
 5. **Build & Preview:** Assemble `episodes/<slug>/episode.jsx` from `assets/stickman/library.json` components and run `node tools/render-episode.mjs <slug> --preview`. Include the local voice, timed captions, ambience, and story foley in an episode preview. Review the encoded sound for audibility and the opening, midpoint, and ending pictures at phone size for face color and continuity.
 6. **Final Render & Sync:** Run `node tools/render-episode.mjs <slug>` → `episodes/<slug>/exports/<slug>-final.mp4`, inspect, and upload via `node tools/gdrive-sync.mjs <video.mp4>`.

@@ -37,13 +37,6 @@
       "duration": 1.4,
       "category": "impact",
       "description": "Deep 48Hz cinematic horror impact boom"
-    },
-    {
-      "id": "roulette-preview-mix",
-      "file": "assets/sfx/roulette-preview-mix.wav",
-      "duration": 5.5,
-      "category": "bed",
-      "description": "Exact 5.5s timed survival roulette audio bed (hum, lever 0.20s, threat ticks 0.45-2.55s, slam+boom 2.65s, role ticks 2.80-3.35s, role lock 3.45s, riser 3.60-5.40s)"
     }
   ]
 }

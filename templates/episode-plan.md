@@ -3,6 +3,8 @@
 **Creative reference:** [Nightmare Roulette camera, pacing, and voice guide](../../references/long-form-camera-voice/README.md) · [Stickman Horror Studio skill](../../.agents/skills/stickman-horror-studio/SKILL.md).
 
 **Status:** Planning / In production / In review / Delivered  
+**Plan approval:** Pending / Approved by (name, date, plan revision). Record explicit user approval before rendering any episode proof, rough cut, preview, or final export.
+
 **Roulette Slot & Threat Level:** e.g., `THE VENDING MACHINE — THREAT: EXTREME`  
 **Other Slots Shown on Roulette Intro:** (4–6 catchy, random slots + 1 safe/empty slot)  
 **Format & Aspect Ratio:** `9:16` (`1080×1920`, 30 fps) for Shorts/TikTok/Reels, or `16:9` (`1920×1080`, 30 fps) for long-form  
@@ -10,13 +12,15 @@
 **Opening Hook:**  
 **Escalating Event:**  
 **Ending Twist / Payoff:**  
-**Narrator & Tone:** Local Chatterbox Nano CPU narrator (grounded, tense, unhurried delivery with deliberate silent holds for horror foley).
+**Narrator & Tone:** Use local Qwen3-TTS VoiceDesign. Direct the deep narrator and reactive MC separately, with deliberate silence for reveals and horror foley.
 
 **Visual continuity:** Record the source of each light change and the lead’s face highlight, midtone, and rim colors through the ending.
 
 **Character construction:** For a new or revised rig, link a pivot diagram, silhouette, and dressed proof. Use straight shoulder-to-wrist and hip-to-ankle limbs. Note the sleeve draw order and the step or reach to check.
 
 **Character approach:** Choose authored 2D views or a stylized 3D model after reading the whole shot list. Link the saved design and list the camera angles and physical contacts the episode needs. See the [workflow and design proofs](../../WORKFLOW.md#reuse-the-designs).
+
+**Character reference pack and version:** Link the exact [shared pack](../../assets/stickman/characters/README.md) for each returning character. List missing angles or contacts and any episode-specific outfit, injury, or material changes.
 
 **Sound continuity:** Record each location bed, the sound that returns at the payoff, and where score yields to proof cues. Use the [horror scene and audio production plan](../../references/long-form-camera-voice/audio-production-plan.md) for scene writing, direction, and asset sourcing.
 
@@ -63,10 +67,12 @@ Fill **What the Audience Learns** first, then choose the angle. Establish the ro
 
 Give story-critical changes their own readable beat. For example, show a running motor coast to a stop, then show what that changes in the water and how the lead reacts. Hold on a clue or reveal long enough to read it at phone size.
 
+For a chase, mark the handoffs between lead POV for walking or running, a 1–2 second POV threat glimpse, the threat montage, and any brief third-person shot needed for geography. Give each threat angle 1–4 seconds and a distinct job, such as face for expression, foot for impact, and full body for movement. Put deliberate threat reveals in their own angle and use the POV flashlight for route lighting. See the [horror camera and narration rules](../../WORKFLOW.md#horror-camera-and-narration).
+
 | Time | Layer & Tech | Camera Angle, Move & Purpose | Visible Action & Contact | What the Audience Learns | Synced Narration & Sound Cues |
 | --- | --- | --- | --- | --- | --- |
-| `0:00–0:04` | Roulette intro in SVG | Reel spins and stops | The threat and role land | Who the lead faces tonight | Narration hook, lever, reel lock |
-| `0:04–` | | | | | |
+| Opening | Approved roulette or episode hook | Show who the lead is facing and where they are | The selection or premise lands | What to watch for | Time cues to the approved frames |
+| Next shot | | | | | |
 
 ## Character Views and Movement Proofs
 
@@ -78,6 +84,14 @@ After the shot list, identify the drawings and poses it requires. Consider full-
 
 For each major change of pace or direction, mark the approach, planted foot or prop contact, weight shift, and recovery. Test the starts and stops along with the body of the movement. Keep feet and hands attached to their set anchors through camera cuts.
 
+### Motion review log
+
+Follow the [five-pass motion review](../../WORKFLOW.md#motion-review-and-five-pass-limit). Pass 1 covers every action. Passes 2–5 cover repairs and their neighboring cuts. Record any remaining issue after pass five and finish with the best reviewed cut.
+
+| Pass (1–5) | Shot and frame range | Awkward motion found | Fix and recheck result |
+| --- | --- | --- | --- |
+| | | | |
+
 ---
 
 ## Shared Components & Reusable Assets
@@ -86,12 +100,13 @@ List any new reusable components to add under `assets/stickman/` so future episo
 - **Stickman expressions / outfits / props:**
 - **2.5D SVG / Three.js environments:** For each main set, note the landmark, foreground geometry, floor and wall materials, light sources, and the angles that reuse the set. See [rich 3D backgrounds](../../references/long-form-camera-voice/README.md#build-rich-3d-backgrounds).
 - **Atmosphere & SVG draw-on clues:**
+- **Visual detail proof:** Record the close-up and wide or second angle. List the character surface details, prop construction and wear, and set textures and lighting they must show. Follow the [mandatory visual detail standard](../../WORKFLOW.md#visual-detail-is-mandatory).
 
 ---
 
 ## Audio & Render Pipeline ($0 Local Stack)
 
-- **Voice:** Local Chatterbox Nano (`%LOCALAPPDATA%\AIShortVideos\chatterbox\`) → `assets/voice.wav` + `assets/captions.json`
+- **Voice:** Local Qwen3-TTS VoiceDesign → `assets/voice.wav` + `assets/captions.json`
 - **Foley & Room Tone:** Record practical actions and locations or source licensed recordings. Keep the source, license, and required credits with the episode.
 - **Score:** Spot rises, releases, and drops separately from room tone. Keep the score as its own source before mixing with local FFmpeg.
 - **Composition & Render:** Local Remotion (`tools/remotion/`) + React SVG / `@remotion/three` → `exports/<episode-slug>.mp4`
@@ -101,15 +116,19 @@ List any new reusable components to add under `assets/stickman/` so future episo
 
 ## Review & Delivery Checklist
 
-- [ ] Roulette intro (0:00–0:04) is punchy, readable at phone size, and lands cleanly on the episode's slot.
+- [ ] If used, the roulette matches the approved duration, reads at phone size, and lands cleanly on the episode's slot.
 - [ ] Early 15–20 s opening preview inspected on mute and with sound before rendering the full episode.
 - [ ] A 6–10 s rough cut of the hardest scare reads muted at phone size. The goal, disruption, reaction, and next move are visible at normal speed.
 - [ ] The encoded preview includes clear narration, timed captions, a location bed, and audible story foley. The final mix has measured loudness and peak headroom.
 - [ ] At ordinary phone volume with captions hidden, the selected read is understandable, the cue count is clear, and the score yields at the reveal.
 - [ ] The face remains shaded and readable in an opening frame, a middle proof or reaction frame, and the final close-up.
+- [ ] Compared character silhouette, scale, palette, outfit, and persistent markings against the selected reference pack under the planned camera angles.
+- [ ] At phone size under the actual scene lighting, character, prop, and background materials have visible detail and remain distinct. Corrected any smooth, plastic-looking, or unfinished surfaces before final render.
+- [ ] Saved reusable character stills, source links, proof timing, and approval status in the shared pack. Recorded the pack version in this plan.
 - [ ] For new or revised art, both arms read in front view. Check overlap in three-quarter view and verify a straight-limb step and reach at phone size.
 - [ ] On mute, the goal, key action, and consequence of each scene are visible. Every location changes the lead’s options or what the audience knows.
 - [ ] The hardest 2D action reads from two angles. Feet and hands stay attached to the set through camera motion, and foreground objects hide and reveal the right parts of the character.
+- [ ] Scanned every action for cut-off or stretched limbs, broken contacts, and other awkward movement. Rechecked fixes and logged any issues remaining at the five-pass limit.
 - [ ] At normal playback speed, urgent moves resolve quickly and each footfall or prop contact reads clearly.
 - [ ] Camera moves follow an action or reveal information. Locked shots give a contact, reaction, or suspense cue time to read.
 - [ ] Stickman silhouettes, expressions, and SVG clue cutaways read clearly at phone size on mute.

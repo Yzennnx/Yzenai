@@ -1,0 +1,108 @@
+{
+  "slug": "containment-window",
+  "cues": [
+    {
+      "start": 0.5,
+      "end": 1.38,
+      "text": "C'MON, GIVE ME AN",
+      "emphasis": [],
+      "words": [
+        {
+          "start": 0.5,
+          "end": 0.78,
+          "word": "C'mon,"
+        },
+        {
+          "start": 1.08,
+          "end": 1.16,
+          "word": "give"
+        },
+        {
+          "start": 1.16,
+          "end": 1.3,
+          "word": "me"
+        },
+        {
+          "start": 1.3,
+          "end": 1.38,
+          "word": "an"
+        }
+      ]
+    },
+    {
+      "start": 1.38,
+      "end": 1.76,
+      "text": "EMPTY ONE.",
+      "emphasis": [
+        "EMPTY"
+      ],
+      "words": [
+        {
+          "start": 1.38,
+          "end": 1.52,
+          "word": "empty"
+        },
+        {
+          "start": 1.52,
+          "end": 1.76,
+          "word": "one."
+        }
+      ]
+    },
+    {
+      "start": 4.4,
+      "end": 5.7,
+      "text": "UH OH, BLACK SHUCK.",
+      "emphasis": [
+        "SHUCK"
+      ],
+      "words": [
+        {
+          "start": 4.4,
+          "end": 4.5,
+          "word": "Uh"
+        },
+        {
+          "start": 4.5,
+          "end": 4.7,
+          "word": "oh,"
+        },
+        {
+          "start": 5.14,
+          "end": 5.38,
+          "word": "black"
+        },
+        {
+          "start": 5.38,
+          "end": 5.7,
+          "word": "Shuck."
+        }
+      ]
+    },
+    {
+      "start": 13.06,
+      "end": 13.56,
+      "text": "YOU'RE THE RUNNER.",
+      "emphasis": [
+        "RUNNER"
+      ],
+      "words": [
+        {
+          "start": 13.06,
+          "end": 13.26,
+          "word": "You're"
+        },
+        {
+          "start": 13.26,
+          "end": 13.38,
+          "word": "the"
+        },
+        {
+          "start": 13.38,
+          "end": 13.56,
+          "word": "runner."
+        }
+      ]
+    }
+  ]
+}

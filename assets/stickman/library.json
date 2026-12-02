@@ -1,33 +1,19 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "studio": "Stickman Horror Studio",
   "roster": "assets/stickman/roster.json",
+  "characterReferences": "assets/stickman/characters/README.md",
   "sfxManifest": "assets/sfx/manifest.json",
   "components": [
+    {
+      "name": "TekeTeke3D",
+      "path": "assets/stickman/characters/teke-teke/source/teke-rig.js",
+      "description": "Articulated Teke Teke rig with procedural materials, elbow contact poses, and a haunted face option under review."
+    },
     {
       "name": "Stickman",
       "path": "assets/stickman/Stickman.jsx",
       "description": "Pure 2D vector SVG stickman rig with role outfits, straight rounded-cap limbs, expressions, and sweat micro-acting."
-    },
-    {
-      "name": "SurvivalRoulette",
-      "path": "assets/stickman/SurvivalRoulette.jsx",
-      "description": "Dual-reel survival roulette intro (killer threat reel + runner/fighter role reel) with lever pull and lock flashes."
-    },
-    {
-      "name": "KillerArt",
-      "path": "assets/stickman/KillerArt.jsx",
-      "description": "Vector horror silhouettes and threat cards for every killer in roster.json."
-    },
-    {
-      "name": "RouletteFigure",
-      "path": "assets/stickman/RouletteFigure.jsx",
-      "description": "Grounded full-body SVG figures for the car-wash roulette lineup on a shared floor line, with Empty immediately before The Stalker."
-    },
-    {
-      "name": "InspectionTrack",
-      "path": "assets/stickman/InspectionTrack.jsx",
-      "description": "Five-second full-figure roulette with an Empty near-miss, a Stalker reveal, and a Runner role stamp."
     },
     {
       "name": "Stalker",
@@ -58,6 +44,16 @@
       "name": "RunnerAngleView",
       "path": "assets/stickman/runner-angle-view.jsx",
       "description": "Projected 2D Runner art for side, rear, front three-quarter, and overhead views."
+    },
+    {
+      "name": "ContainmentRoulette",
+      "path": "tools/remotion/containment/index.jsx",
+      "description": "3D containment room and two-pass selection proof with the ten-threat roster, Empty, and the Teke Teke breach."
+    },
+    {
+      "name": "BlackShuck3D",
+      "path": "assets/stickman/characters/black-shuck/source/black-shuck-rig.js",
+      "description": "Articulated black hound with procedural fur and muzzle materials and planted forepaw motion. Review candidate."
     }
   ],
   "motion": {
@@ -67,7 +63,8 @@
   "sets": {
     "intakeBasin": "assets/sets/intake-basin.js",
     "waterworksGalleryAndRoof": "assets/sets/waterworks-gallery.js",
-    "animatedWater": "assets/sets/basin-water.js"
+    "animatedWater": "assets/sets/basin-water.js",
+    "containmentRoom": "tools/remotion/containment/containment-room-scene.js"
   },
   "workflow": "WORKFLOW.md",
   "poses": [

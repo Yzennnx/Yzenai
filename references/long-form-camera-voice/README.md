@@ -42,8 +42,9 @@ Apply these camera and motion-intensification techniques from the [Nightmare Rou
   - *Off-center ECU punch-in:* Punch tightly onto one eye, sweat drop, scar, or prop detail off-center so it reads unmistakably on a phone screen.
   - *Relief pull-back → dread pan:* Loosen framing for a brief false-safety exhale, then pan smoothly off-center into empty darkness to reveal the real danger just outside the safe zone.
 - **Looking-around POV & subjective camera:**
+  - *Horror travel and threat coverage:* Use lead POV for walking and running. Keep a threat sighting in that view to 1–2 seconds. Use a dedicated angle for a deliberate threat reveal and keep the POV flashlight on the route. See the [horror camera and narration rules](../../WORKFLOW.md#horror-camera-and-narration).
   - *Audio cue → eye-dart → whip-pan:* Show a quick sideways eye-dart and sweat drop on a sound cue, cut to a fast horizontal POV pan with subtle handheld tilt, and hold 1.5–2.5 seconds on the empty space so the viewer searches the frame with the lead.
-  - *Downward prop POV:* Anchor the lead's cream-cuffed right hand in the lower-right foreground (`pov-pipe-grip`, `pov-flashlight`, `pov-door-lock`, `pov-shield-face`) so the audience immediately reads first-person ownership before returning to a third-person reaction.
+  - *Downward prop POV:* Anchor the lead's cream-cuffed right hand in the lower-right foreground (`pov-pipe-grip`, `pov-flashlight` for lighting the route, `pov-door-lock`, `pov-shield-face`) so the audience immediately reads first-person ownership before returning to a third-person reaction.
   - *Over-the-shoulder (OTS) corridor depth:* Hold the lead's back of head and shoulder in lower-right foreground while the threat closes distance down a lighted axis.
 - **Motions that intensify cutout actions:**
   - *Micro-acting inside holds:* Layer sequential cues — eye-dart, sweat drop pop-in, `12°` head tilt, breath rise, metallic glint sweep — so held beats feel cinematic without over-animating.
@@ -110,7 +111,7 @@ The mat, door handles, stairs, and paper marker can be built as independent laye
 
 ## Direct the voice and sound together
 
-Use the approved series narrator and the existing local Chatterbox workflow. For a short, time the hook, a change in pace after the event, and the last line. For a four-minute first draft, start around **450–550 words** and adjust once the narration and pauses are timed. Use second person for immersive actions when it fits the premise. Build the read around a few changes in purpose.
+Use the approved series narrator and the local Qwen3-TTS VoiceDesign workflow. For a short, time the hook, a change in pace after the event, and the last line. For a four-minute first draft, start around **450–550 words** and adjust once the narration and pauses are timed. Use second person for immersive actions when it fits the premise. Build the read around a few changes in purpose.
 
 | Delivery cue | What to write in the plan | What to hear or see in the edit |
 | --- | --- | --- |

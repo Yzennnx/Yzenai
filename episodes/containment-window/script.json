@@ -1,0 +1,34 @@
+{
+  "composition": "BlackShuckRunnerRevealLong",
+  "fps": 30,
+  "duration": 14.5,
+  "voiceVolume": 1.4,
+  "bed": {"file": "assets/roulette-bed.flac", "volume": 1},
+  "captionAliases": {"shock": "Shuck"},
+  "lines": [
+    {
+      "at": 0.5,
+      "end": 2.4,
+      "speaker": "mc",
+      "text": "Come on… give me an empty one.",
+      "direction": "Speak quietly to yourself. The hope is strained by fear. Take a quick breath between the wish and the request, and let the last words lift slightly.",
+      "emphasis": ["EMPTY"]
+    },
+    {
+      "at": 4.4,
+      "end": 5.93,
+      "speaker": "mc",
+      "text": "Oh. Black Shuck.",
+      "direction": "A short, involuntary Oh as your breath catches. Pause briefly, then name the hound softly and clearly, as if it could hear you.",
+      "emphasis": ["SHUCK"]
+    },
+    {
+      "at": 13.06,
+      "end": 14.2,
+      "speaker": "narrator",
+      "text": "You're the Runner.",
+      "direction": "A calm, grim realization. Lean on Runner and let its final syllable fall. Keep the whole thought connected and close.",
+      "emphasis": ["RUNNER"]
+    }
+  ]
+}
