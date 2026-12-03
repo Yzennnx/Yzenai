@@ -54,6 +54,11 @@
       "name": "BlackShuck3D",
       "path": "assets/stickman/characters/black-shuck/source/black-shuck-rig.js",
       "description": "Articulated black hound with procedural fur and muzzle materials and planted forepaw motion. Review candidate."
+    },
+    {
+      "name": "Mothman3D",
+      "path": "assets/stickman/characters/mothman/source/mothman-rig.js",
+      "description": "Blender-detailed winged humanoid with independent wing and eye pivots, planted talons, and a lamp-blocking reveal. Review candidate."
     }
   ],
   "motion": {

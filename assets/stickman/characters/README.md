@@ -7,6 +7,7 @@ Each pack needs both visual references and an editable source. Stills show what 
 | Character | Reference | Status |
 | --- | --- | --- |
 | Black Shuck | [Containment reference pack](black-shuck/README.md) | Review candidate |
+| Mothman | [Containment reference pack](mothman/README.md) | Review candidate |
 | Teke Teke | [Front-view reference pack](teke-teke/README.md) | Review candidate |
 | Runner | [Rig](../runner-3d.js) · [proportions](../designs/runner-3d-proportions.png) · [face acting](../../../references/studio-design/close-up-acting-reference.png) | Shared design |
 | Leviathan | [Rig](../leviathan-3d.js) · [design sheet](../designs/leviathan-design.png) · [front drawing](../designs/leviathan-front.svg) | Shared design |

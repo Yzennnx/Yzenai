@@ -196,7 +196,7 @@ function makePod(scene, x, palette, hero=false, safe=false){
   const broken=hero?makeBroken(group,glass):[];
   return {group,panel,broken,panePos,flatZ};
 }
-function makeRoom(scene,palette){
+function makeRoom(scene,palette,aisleMarks){
   const {steel,seal,sill,rim,wall,warning,light}=palette;
   const extra=ROSTER_LAP_LENGTH;
   const off=-7.38-extra/2, extend=13+extra;
@@ -218,7 +218,7 @@ function makeRoom(scene,palette){
   }
   for(let i=0;i<11;i++)box(scene,seal,off,floorY+.006,1.58+i*.71,28+extend,.012,.013);
   for(let i=-22-Math.ceil(extra/1.14);i<=9;i++)box(scene,seal,i*1.14,floorY+.006,6.2,.019,.012,10.8);
-  for(let i=0;i<32+Math.ceil(extra);i++){
+  for(let i=0;aisleMarks&&i<32+Math.ceil(extra);i++){
     const stripe=box(scene,i%2===0?palette.paint:seal,-23.5-extra+i,floorY+.013,2.38,.6,.017,.102);
     stripe.rotation.y=.36;
   }
@@ -298,14 +298,14 @@ function animateShards({items,shades},f,blocking){
     shadow.material.opacity=.48/(1+Math.max(0,y-endY)*3);
   }
 }
-export function makeContainment(scene,{lineup=true,slots=CONTAINMENT_ROSTER,detailed=[],runnerReveal=false}={}){
+export function makeContainment(scene,{lineup=true,slots=CONTAINMENT_ROSTER,detailed=[],runnerReveal=false,aisleMarks=true}={}){
   const palette={
     steel:metalTexture([86,99,116],1.6,.035,.72), rim:metalTexture([151,162,168],1.2,.018,.52),
     wall:metalTexture([65,51,54],.47,.052,.87), sill:metalTexture([63,72,82],1.32,.043,.93),
     meshMat:mat('#8e9ca3'),seal:mat('#15161d',1),light:basic('#effaff'),warning:basic('#dd5039'),
     paint:mat('#736344',.91),glass:paneMaterial(),safeLight:basic('#91dbaa'),
   };
-  makeRoom(scene,palette);
+  makeRoom(scene,palette,aisleMarks);
   const runnerWall=runnerReveal?new T.Group():null;
   if(runnerWall){
     runnerWall.visible=false;
