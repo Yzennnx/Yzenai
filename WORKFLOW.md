@@ -26,6 +26,10 @@ Start a new story with [the episode plan](templates/episode-plan.md) and [the ti
 4. **Scan the finished story for camera and art needs.** Mark the angle that makes each event readable. A rear three-quarter shows the route, a side view shows physical contact, a front or close shot shows an eye or decision, and overhead shows the geography. Map both characters and prop contacts before drawing the final views. Keep recognizable landmarks and screen direction between shots.
 5. **Watch a rough cut through the ending before polishing.** Block simple geometry and key poses for the full scene order. Watch once muted and once with the guide mix. A viewer should be able to tell where the lead is going, why they change course, and how their choice earns the ending. Fix unclear scenes or transitions at this stage.
 
+### Write the threat's scare into the story
+
+For every new horror story, write a signature scare into the scene outline before assigning shots. Give each threat a recognizable action that fits its design. Write what triggers the action, what the lead first sees or hears, and what changes in the lead's next choice. Let an early clue establish the behavior so a later scene can repeat it with greater stakes or change its timing. Write the chosen feature into the action and name the beat that reveals it. A delayed smile can reveal recognition, a claw scrape can give away position, and a brief glimpse of teeth can turn a quiet breath into a warning. Test whether the action and consequence read in the blocking at phone size before polishing the character.
+
 ### Horror camera and narration
 
 - Use the lead's first-person POV for walking and running. Keep any threat glimpse in this view to 1–2 seconds. Let the flashlight light the route or catch a passing detail. Use a separate angle for a deliberate threat reveal.
@@ -73,6 +77,20 @@ Characters, props, and backgrounds must have readable surface detail and materia
 **Render the look locally.** For Three.js, combine modeled forms and edge shapes with color, roughness, and bump or normal detail. Save authored maps with the source or keep procedural map generators deterministic. Light with a motivated key, enough fill for the detail to read, and contact shadows. For authored 2D, use layered color and shadow, textured brush or SVG marks, and angle-specific highlights. Place wear where the material gets handled or meets another surface.
 
 **Review before the full render.** Inspect a close-up and a wide or second angle under the actual scene light at phone size. Check that detail reads in motion, materials separate, and the face, action, and silhouette stay clear. Flat proxy geometry and plain materials are fine for blocking proofs. Fix any surface that still looks uniformly smooth or unfinished before rendering the final episode. Record the reviewed stills and fixes in the episode plan.
+
+### Blender detail and Three.js motion
+
+Use local Blender to sculpt and texture detailed 3D threat faces, bodies, and any props that need close-up geometry. Block silhouette and facial planes first. Refine eyelids, lips, folds, and other forms that need real depth, then bake fine detail into color, normal, and roughness maps. Save the editable `.blend`, textures, and exported `.glb` in the character pack or shared prop source. Keep the approved scale, pivot positions, and consistently named nodes for parts that move. Add expression shapes when the shot calls for a change in the face.
+
+Name the close-up or physical contact that earns a Blender detail pass in the saved shot plan. Prioritize hands, paws, and claws that carry weight or touch a prop. Add cloth folds, hair or coat clumps, and individual prop details when they improve the silhouette or make a contact easier to read. Validate the replacement in that shot with the actual light, pose, and contact surface before adopting it. Check the whole silhouette and the hand or paw anchor as well as the close-up.
+
+Load the GLB into the Three.js rig before rendering starts. Drive gaze, body poses, locomotion, and prop or glass contacts from the Remotion frame. Three.js also stages the set, lights, camera, and effects. Review a matched front and three-quarter still under the actual shot lighting, then check the asset through its planned action at delivery speed. The [Hachishakusama Blender study](assets/stickman/characters/hachishakusama/README.md#blender-face-study) shows the source-to-render path.
+
+### Threat faces and reveals
+
+For every new or revised threat, record at least one **scary design feature and how it behaves** in the character pack and the saved plan. Choose it for the character's silhouette, behavior, and story. A lopsided smile, sharp teeth glimpsed when a lip lifts, hooked claws exposed under weight, a fixed gaze, or a faceless silhouette can each carry a different scare. Define the resting state and the change the camera catches. Build the eye sockets, lids, nose, and mouth into the same facial form. Make the silhouette, planes, and expression carry the scare, then use skin, hair, and light to reinforce it.
+
+Review the chosen feature from the planned reveal angle and a second angle under the actual shot lighting. Look at the frames just before and after the reveal at phone size, then watch the full scare beat on mute. Check for detached-looking features, a rounded mask shape, outlined eyes, a pasted-on mouth, or an expression that reads as bored, friendly, or comic by accident. Verify that claws and teeth have believable attachment and contact when used. If the design or action fails to communicate the intended scare, correct the geometry, posing, timing, framing, or lighting and recheck the cut. Save the before-and-after review with the character pack and record which cue reads clearly.
 
 The [Teke Teke reference pack](assets/stickman/characters/teke-teke/README.md) shows the current local example: a textured Three.js character, scuffed pods, and a curved pane with a break and debris anchored in the same scene.
 

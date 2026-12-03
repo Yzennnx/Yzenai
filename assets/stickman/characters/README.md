@@ -7,7 +7,9 @@ Each pack needs both visual references and an editable source. Stills show what 
 | Character | Reference | Status |
 | --- | --- | --- |
 | Black Shuck | [Containment reference pack](black-shuck/README.md) | Review candidate |
+| Hachishakusama | [Containment reference pack](hachishakusama/README.md) | Review candidate |
 | Mothman | [Containment reference pack](mothman/README.md) | Review candidate |
+| The Mimic | [Containment reference pack](mimic/README.md) | Review candidate |
 | Teke Teke | [Front-view reference pack](teke-teke/README.md) | Review candidate |
 | Runner | [Rig](../runner-3d.js) · [proportions](../designs/runner-3d-proportions.png) · [face acting](../../../references/studio-design/close-up-acting-reference.png) | Shared design |
 | Leviathan | [Rig](../leviathan-3d.js) · [design sheet](../designs/leviathan-design.png) · [front drawing](../designs/leviathan-front.svg) | Shared design |
@@ -16,9 +18,9 @@ Each pack needs both visual references and an editable source. Stills show what 
 
 | Location | Contents |
 | --- | --- |
-| `characters/<id>/README.md` | Version and approval status, model or art source, scale and proportions, silhouette, palette and materials, outfit and markings, available angles, movement and contact examples, render command, credits, and missing coverage. |
+| `characters/<id>/README.md` | Version and approval status, model or art source, scale and proportions, silhouette, palette and materials, outfit and markings, scary feature and how it behaves, available angles, movement and contact examples, render command, credits, and missing coverage. |
 | `characters/<id>/stills/` | Clear versioned design and pose references. Include the full form, close facial and material details, front, profile, and three-quarter views when available, and the important contact frames. Mark any missing view in the profile. |
-| `characters/<id>/source/` | The character's editable rig or art, material definitions, and reusable pose code. Import these files in compositions so the pack holds the single source. For shared assets that live elsewhere, link to the exact source in the profile. Store texture maps or the generator and its settings. |
+| `characters/<id>/source/` | The character's editable rig or art, materials, and pose code. For Blender assets, keep the editable `.blend`, baked maps, and runtime `.glb` together. Import the runtime asset from the pack and link to the exact source for any shared assets. |
 | `characters/<id>/proofs/` | Short, dedicated reusable motion or pose proofs when needed. For a full roulette or episode export, keep the video under its episode and record the path and time range in the profile. |
 
 ## Publish a reference after review

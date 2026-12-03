@@ -1,14 +1,18 @@
 import React,{useLayoutEffect,useRef} from 'react';
 import {AbsoluteFill,Composition,cancelRender,continueRender,delayRender,registerRoot,useCurrentFrame} from 'remotion';
 import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {key} from '../../../assets/stickman/motion-math.js';
 import {buildBlackShuck,poseBlackShuck} from '../../../assets/stickman/characters/black-shuck/source/black-shuck-rig.js';
 import {makeContainment,updateContainment} from './containment-room-scene.js';
 import {blackShuckCamera,breathPane,pawShadows,setBlackShuckEffects} from './black-shuck-scene.js';
 
-function buildView(canvas){
+const contactAssetUrl=new URL('../../../assets/stickman/characters/black-shuck/source/black-shuck-paw-shoulder.glb',import.meta.url).href;
+const fangAssetUrl=new URL('../../../assets/stickman/characters/black-shuck/source/black-shuck-fang-head.glb',import.meta.url).href;
+
+function buildView(canvas,details,face,faceReview){
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
-  renderer.setSize(810,1440,false);
+  renderer.setSize(details?1080:810,details?1920:1440,false);
   renderer.outputColorSpace=T.SRGBColorSpace;
   renderer.toneMapping=T.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.14;
@@ -23,14 +27,22 @@ function buildView(canvas){
   scene.add(keyLight,keyLight.target);
   const rim=new T.DirectionalLight('#c5d9fe',1.39);
   rim.position.set(.83,1.72,-1.47);scene.add(rim);
-  const rig=buildBlackShuck(scene);
-  return {renderer,scene,rig,room:makeContainment(scene,{lineup:false}),breath:breathPane(scene),
+  const rig=buildBlackShuck(scene,details,face);
+  return {renderer,scene,rig,faceReview,room:makeContainment(scene,{lineup:false}),breath:breathPane(scene),
     shadows:pawShadows(scene),keyLight,camera:new T.PerspectiveCamera(34,1080/1920,.074,32)};
 }
 function draw(view,f){
   const {renderer,scene,rig,room,breath,shadows,keyLight,camera}=view;
   poseBlackShuck(rig,f);
   blackShuckCamera(camera,f);
+  if(f>=120&&(rig.face||view.faceReview)){
+    const focus=new T.Vector3(-.108,.918,1.015);
+    if(view.faceReview==='three-quarter'){
+      camera.position.sub(focus).applyAxisAngle(T.Object3D.DEFAULT_UP,-.38).add(focus);
+      camera.position.y-=.102;
+    }
+    camera.lookAt(focus);
+  }
   updateContainment(room,rig,Math.min(f,89),true,f,camera.position.x);
   // Set lighting doesn't animate the silhouette. The camera finds the eye.
   keyLight.intensity=key(f,[[0,12],[18,20,true],[119,20],[150,20],[179,19]]);
@@ -42,24 +54,43 @@ function draw(view,f){
   setBlackShuckEffects(breath,shadows,f);
   renderer.render(scene,camera);
 }
-function BlackShuckProof(){
+function BlackShuckProof({blenderContact=false,blenderFace=false,faceReview}){
   const f=useCurrentFrame();
   const canvas=useRef(null), view=useRef(null);
+  const latestFrame=useRef(f);
   useLayoutEffect(()=>{
-    const hold=delayRender('Load Black Shuck and procedural coat');
-    try{
-      view.current=buildView(canvas.current);
-      continueRender(hold);
-      return ()=>view.current.renderer.dispose();
-    }catch(error){cancelRender(error);}
-  },[]);
-  useLayoutEffect(()=>{
-    const hold=delayRender('Draw Black Shuck');
-    try {
-      draw(view.current,f);
-      continueRender(hold);
-    }catch(error){cancelRender(error);}
+    latestFrame.current=f;
+    if(view.current){
+      try{draw(view.current,f);}catch(error){cancelRender(error);}
+    }
   },[f]);
+  useLayoutEffect(()=>{
+    const hold=delayRender('Load Black Shuck and containment room');
+    let disposed=false,pending=true;
+    async function setup(){
+      try{
+        const loader=new GLTFLoader();
+        const [details,face]=await Promise.all([
+          blenderContact?loader.loadAsync(contactAssetUrl):null,
+          blenderFace?loader.loadAsync(fangAssetUrl):null,
+        ]);
+        if(disposed)return;
+        view.current=buildView(canvas.current,details?.scene,face?.scene,faceReview);
+        draw(view.current,latestFrame.current);
+        pending=false;
+        continueRender(hold);
+      }catch(error){
+        if(!disposed){pending=false;cancelRender(error);}
+      }
+    }
+    setup();
+    return ()=>{
+      disposed=true;
+      if(pending)continueRender(hold);
+      view.current?.renderer.dispose();
+      view.current=null;
+    };
+  },[blenderContact,blenderFace,faceReview]);
   return <AbsoluteFill style={{background:'#0c1019',fontFamily:'DejaVu Sans, sans-serif'}}>
     <canvas ref={canvas} style={{display:'block',width:'100%',height:'100%'}}/>
     <svg width="100%" height="100%" viewBox="0 0 540 960" style={{position:'absolute',inset:0,pointerEvents:'none'}}>
@@ -77,5 +108,9 @@ function BlackShuckProof(){
     </svg>
   </AbsoluteFill>;
 }
-registerRoot(()=><Composition id="BlackShuckContainment" component={BlackShuckProof} width={1080} height={1920}
-  durationInFrames={180} fps={30}/>);
+const proofFormat={component:BlackShuckProof,width:1080,height:1920,durationInFrames:180,fps:30};
+registerRoot(()=><>
+  <Composition id="BlackShuckContainment" {...proofFormat}/>
+  <Composition id="BlackShuckBlenderPawShoulder" {...proofFormat} defaultProps={{blenderContact:true}}/>
+  <Composition id="BlackShuckBlenderFang" {...proofFormat} defaultProps={{blenderContact:true,blenderFace:true}}/>
+</>);

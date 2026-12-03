@@ -56,6 +56,16 @@
       "description": "Articulated black hound with procedural fur and muzzle materials and planted forepaw motion. Review candidate."
     },
     {
+      "name": "Hachishakusama3D",
+      "path": "assets/stickman/characters/hachishakusama/source/hachishakusama-rig.js",
+      "description": "Tall articulated humanoid with a woven ivory hat, folded dress, layered hair, and independently posed fingers. Review candidate."
+    },
+    {
+      "name": "Mimic3D",
+      "path": "assets/stickman/characters/mimic/source/mimic-rig.js",
+      "description": "Articulated upright threat with Blender face and hand details, a one-sided mouth morph, and pane-aligned tap poses. Review candidate."
+    },
+    {
       "name": "Mothman3D",
       "path": "assets/stickman/characters/mothman/source/mothman-rig.js",
       "description": "Blender-detailed winged humanoid with independent wing and eye pivots, planted talons, and a lamp-blocking reveal. Review candidate."

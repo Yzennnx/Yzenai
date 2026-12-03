@@ -7,15 +7,16 @@ import wave
 from array import array
 from pathlib import Path
 
-picture, output, ffmpeg = sys.argv[1:]
+picture, output, ffmpeg, *options = sys.argv[1:]
+recorded = options == ["--recorded"]
 library = Path(__file__).resolve().parents[2] / "assets" / "sfx"
 rate = 48000
 duration = 9
 mix = array("f", [0.0]) * (rate * duration * 2)
 
 
-def add_cue(name, frame, gain):
-    with wave.open(str(library / f"{name}.wav"), "rb") as clip:
+def add_cue(name, frame, gain, folder=library):
+    with wave.open(str(folder / f"{name}.wav"), "rb") as clip:
         assert (clip.getframerate(), clip.getnchannels(), clip.getsampwidth()) == (rate, 2, 2)
         source = array("h")
         source.frombytes(clip.readframes(clip.getnframes()))
@@ -37,7 +38,7 @@ for i in range(rate * duration):
     t = i / rate
     desk = max(0.0, 1 - max(0.0, t - 5.2) * 2.8)
     quiet = min(1.0, max(0.0, (t - 2.91) * 9), max(0.0, (3.75 - t) * 10))
-    tail = .44 * min(1.0, max(0.0, (t - 7.12) * 3))
+    tail = 0 if recorded else .44 * min(1.0, max(0.0, (t - 7.12) * 3))
     fade = min(1.0, t * 9, (duration - t) * 6)
     hum = fade * (desk * (1 - quiet) + tail) * (.026 * math.sin(2 * math.pi * 59.8 * t)
                                                 + .013 * math.sin(2 * math.pi * 118 * t))
@@ -63,13 +64,16 @@ def guide_hit(frame, decay, gain, frequency, *, bright=0.0, pan=0.0):
         mix[start + 2 * index + 1] += sample * (1 + pan)
 
 
-for hit in ((143, 55, .26, 132), (158, 43, .29, 118), (181, 23, .38, 68)):
-    guide_hit(*hit)
-guide_hit(181, 52, .39, 3650, bright=.44)
-guide_hit(185, 24, .24, 187)
-for index, frame in enumerate((184, 189, 194, 201, 209, 217, 225, 238)):
-    guide_hit(frame, 28, .109 - index * .009, 2311 + index * 221,
-              bright=.37, pan=.49 * (-1) ** index)
+if recorded:
+    add_cue("teke-breach-foley", 124, 1, Path(__file__).resolve().parent / "assets")
+else:
+    for hit in ((143, 55, .26, 132), (158, 43, .29, 118), (181, 23, .38, 68)):
+        guide_hit(*hit)
+    guide_hit(181, 52, .39, 3650, bright=.44)
+    guide_hit(185, 24, .24, 187)
+    for index, frame in enumerate((184, 189, 194, 201, 209, 217, 225, 238)):
+        guide_hit(frame, 28, .109 - index * .009, 2311 + index * 221,
+                  bright=.37, pan=.49 * (-1) ** index)
 
 pcm = array("h", (int(max(-.93, min(.93, sample)) * 32767) for sample in mix))
 subprocess.run([

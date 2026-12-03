@@ -133,31 +133,69 @@ const holePoints=range(20,i=>{
   return [Math.max(-.58,Math.min(.965,impact[0]+Math.cos(a)*.73*r)),
     Math.max(.057,impact[1]+Math.sin(a)*1.02*r)];
 });
-function makeBroken(group,material){
+const breachHole=holePoints.map(([x,y])=>[Math.max(-.68,x-.31*Math.max(0,(.535-x))),y]);
+const sillCatchHole=breachHole.map(([x,y],i)=>{
+  if(i===12)return [-.576,B+.0002];
+  return y===.057?[x,B+.0002]:[x,y];
+});
+const bowAt=(x,y)=>.077*Math.exp(-((x-impact[0])**2+(y-impact[1])**2)/.075);
+
+function crackFrom(edge,index){
+  const [x,y]=edge,dx=x-impact[0],dy=y-impact[1];
+  return [[Math.min(.997,x+dx*.13),Math.max(.031,y+dy*.22)],
+    [Math.max(-.97,Math.min(.997,x+dx*.43)),Math.max(.031,y+dy*.46+(.02*grain(index)))]];
+}
+
+function makeBroken(group,material,detail,outline){
   const shape=outlineShape();
   const path=new T.Path();
-  [...holePoints].reverse().forEach(([x,y],i)=>i?path.lineTo(x,y):path.moveTo(x,y));path.closePath();
+  [...outline].reverse().forEach(([x,y],i)=>i?path.lineTo(x,y):path.moveTo(x,y));path.closePath();
   shape.holes.push(path);
   const panel=obj(group,curvedGeometry(shape),material);
   panel.renderOrder=12;
-  const lineMat=new T.LineBasicMaterial({color:'#beebff',transparent:true,opacity:.75,depthWrite:false});
-  const makeLine=(segments)=>{
-    const line=new T.Line(new T.BufferGeometry().setFromPoints(segments.map(([x,y])=>v(x,y,paneZ(x)+.006))),lineMat);
+  const lineMat=new T.LineBasicMaterial({color:'#beebff',transparent:true,opacity:detail?.53:.75,depthWrite:false});
+  const makeLine=(segments,flex=false)=>{
+    const points=segments.map(([x,y])=>v(x,y,paneZ(x)+.006+(flex?bowAt(x,y):0)));
+    const line=new T.Line(new T.BufferGeometry().setFromPoints(points),lineMat);
     line.renderOrder=13;group.add(line);return line;
   };
-  const perimeter=makeLine([...holePoints,holePoints[0]]);
+  const perimeter=makeLine([...outline,outline[0]]);
+  const contactCracks=[];
   const cracks=range(8,i=>{
-    const [x,y]=holePoints[i*2];
+    const [x,y]=outline[i*2];
     const dx=x-impact[0],dy=y-impact[1];
+    if(detail){
+      const end=crackFrom([x,y],i);
+      const fork=[impact[0]+dx*.41+.026*(grain(i+13)-.5),impact[1]+dy*.44-.018];
+      contactCracks.push(makeLine([impact,fork,[x,y],...end],true));
+      if(i%2===0)contactCracks.push(makeLine([fork,[fork[0]+.071,fork[1]+.076]],true));
+      return makeLine([[x,y],...end]);
+    }
     return makeLine([[x,y],[Math.min(.999,x+dx*.13),Math.max(.031,y+dy*.22)],
       [Math.max(-.97,Math.min(.999,x+dx*.43)),Math.max(.031,y+dy*.46)]]);
   });
-  return [panel,perimeter,...cracks];
+  const broken=[panel,perimeter,...cracks];
+  if(detail){
+    const positions=[];
+    outline.forEach(([ax,ay],i)=>{
+      const [bx,by]=outline[(i+1)%outline.length];
+      const a=[ax,ay,paneZ(ax)],b=[bx,by,paneZ(bx)];
+      const backA=[ax,ay,a[2]-.014],backB=[bx,by,b[2]-.014];
+      positions.push(...a,...b,...backB,...a,...backB,...backA);
+    });
+    const edge=new T.BufferGeometry();
+    edge.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+    edge.computeVertexNormals();
+    broken.push(obj(group,edge,new T.MeshStandardMaterial({
+      color:'#a2bfcb',metalness:.20,roughness:.22,side:T.DoubleSide,
+    })));
+  }
+  return {broken,contactCracks};
 }
 const curve=(y,delta=0)=>range(16,i=>{
   const x=-W+i*2*W/15;return [x,y,paneZ(x)+delta];
 });
-function makePod(scene, x, palette, hero=false, safe=false){
+function makePod(scene, x, palette, hero=false, safe=false, breachDetail=false, opening=holePoints){
   const group=new T.Group(); group.position.x=x;scene.add(group);
   const {steel,seal,sill,rim,wall,meshMat,light,glass}=palette;
   const rearZ=-.72;
@@ -193,8 +231,8 @@ function makePod(scene, x, palette, hero=false, safe=false){
   panel.renderOrder=12;
   const panePos=panel.geometry.attributes.position;
   const flatZ=range(panePos.count,i=>panePos.getZ(i));
-  const broken=hero?makeBroken(group,glass):[];
-  return {group,panel,broken,panePos,flatZ};
+  const {broken,contactCracks}=hero?makeBroken(group,glass,breachDetail,opening):{broken:[],contactCracks:[]};
+  return {group,panel,broken,contactCracks,panePos,flatZ};
 }
 function makeRoom(scene,palette,aisleMarks){
   const {steel,seal,sill,rim,wall,warning,light}=palette;
@@ -228,6 +266,28 @@ function bloodMaterial(){
   return new T.MeshStandardMaterial({color:'#8c2c32',roughness:.93,side:T.DoubleSide,
     polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3});
 }
+function glassTransferMaterial(){
+  const canvas=document.createElement('canvas');
+  const size=128;
+  canvas.width=canvas.height=size;
+  const context=canvas.getContext('2d');
+  const image=context.createImageData(size,size);
+  for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+    const pixel=j*size+i,k=pixel*4,x=2*i/size-1,y=2*j/size-1;
+    const body=Math.exp(-((x+.11+.2*y)**2/.22+(y+.03)**2/.13));
+    const dragged=Math.exp(-((x-.26-.29*y)**2/.19+(y-.14)**2/.07));
+    const edge=.19*Math.sin(39*y+13*x)+.15*grain(pixel+49);
+    const wet=Math.max(0,body+.75*dragged-.19+edge*body);
+    image.data[k]=92+grain(pixel+19)*27;
+    image.data[k+1]=26+grain(pixel+7)*16;
+    image.data[k+2]=31+grain(pixel+79)*12;
+    image.data[k+3]=Math.min(.82,wet)*230;
+  }
+  context.putImageData(image,0,0);
+  const map=new T.CanvasTexture(canvas);
+  map.colorSpace=T.SRGBColorSpace;
+  return new T.MeshStandardMaterial({map,transparent:true,depthWrite:false,roughness:.52,side:T.DoubleSide});
+}
 function mark(parent,material,x,y,z,rx,ry,onFloor=false){
   const shape=new T.Shape();
   for(let i=0;i<12;i++){
@@ -248,19 +308,34 @@ function shardGeometry(i){
   g.setAttribute('position',new T.Float32BufferAttribute([...a,...b,...c,...a,...c,...d,...a,...d,...e],3));
   g.computeVertexNormals();return g;
 }
-function shardSet(scene,shadeTexture,blood){
+function thickShard(i){
+  const outline=new T.Shape();
+  const count=3+i%4;
+  for(let n=0;n<count;n++){
+    const angle=n/count*Math.PI*2+.24*grain(i*11+n);
+    const radius=.43+.63*grain(i*17+n+55);
+    const x=Math.cos(angle)*radius,y=Math.sin(angle)*radius*(.72+.41*grain(i+20));
+    if(n)outline.lineTo(x,y);
+    else outline.moveTo(x,y);
+  }
+  outline.closePath();
+  return new T.ExtrudeGeometry(outline,{depth:.078,bevelEnabled:false,steps:1}).translate(0,0,-.039);
+}
+
+function shardSet(scene,shadeTexture,blood,detail,transfer,opening){
   const m=new T.MeshPhysicalMaterial({color:'#aee1f6',metalness:.20,roughness:.20,
     transparent:true,opacity:.40,side:T.DoubleSide,depthWrite:false,clearcoat:.59});
   const lineMat=new T.LineBasicMaterial({color:'#caefff',transparent:true,opacity:.75,depthWrite:false});
   const shades=[];
   const items=range(49,i=>{
     const g=new T.Group();scene.add(g);
-    const geometry=shardGeometry(i);
+    const geometry=detail?thickShard(i):shardGeometry(i);
     const mesh=obj(g,geometry,m);
     mesh.renderOrder=16;
     const edge=new T.LineSegments(new T.EdgesGeometry(geometry,15),lineMat);edge.renderOrder=17;g.add(edge);
     if(i<7){
-      const stain=mark(g,blood,-.20,-.19,.038,.29,.34);
+      const stain=detail?obj(g,new T.PlaneGeometry(.57,.62),transfer,[-.20,-.19,.041]):
+        mark(g,blood,-.20,-.19,.038,.29,.34);
       stain.rotation.z=.10*i;stain.renderOrder=18;
     }
     const shadeMat=new T.MeshBasicMaterial({map:shadeTexture,opacity:.55,transparent:true,depthWrite:false});
@@ -269,16 +344,21 @@ function shardSet(scene,shadeTexture,blood){
     shades.push(shadow);
     return g;
   });
-  return {items,shades};
+  return {items,shades,detail,opening};
 }
-function animateShards({items,shades},f,blocking){
-  const t=(f-HIT)/30;
+function animateShards({items,shades,detail,opening},f,blocking){
+  const t=(f-HIT+(detail?.65:0))/30;
   for(let i=0;i<items.length;i++){
     const g=items[i],shadow=shades[i],on=f>=HIT&&!blocking;
     g.visible=shadow.visible=on;
     if(!on)continue;
     const a=grain(i+33), b=grain(i+73), c=grain(i+99);
-    const start=i<16?impact:holePoints[i%holePoints.length];
+    const border=opening[i%opening.length];
+    const start=detail&&i<10
+      ?[i%3===0?-.33-.12*a:.46+.26*a,.28+.37*b]
+      :detail
+      ?[T.MathUtils.lerp(impact[0],border[0],.15+.72*a),T.MathUtils.lerp(impact[1],border[1],.17+.76*b)]
+      :i<16?impact:border;
     const size=i<10?.075+.085*c:.012+.052*c;
     const endY=floorY+size*.58;
     const dy=.58+1.9*b;
@@ -286,7 +366,7 @@ function animateShards({items,shades},f,blocking){
     const air=Math.min(t,fall);
     const aft=Math.max(0,t-fall);
     const slide=air+.105*(1-Math.exp(-aft*7));
-    const vx=(a-.52)*(i<10?4.4:3.0);
+    const vx=detail&&i<10?(start[0]<0?-1:1)*(.94+a*1.40):(a-.52)*(i<10?4.4:3.0);
     const vz=.53+3.8*c;
     const x=start[0]+vx*slide,z=paneZ(start[0])+vz*slide;
     const y=aft?endY+.10*Math.abs(Math.sin(aft*22))*Math.exp(-aft*7):start[1]+dy*air-4.9*air*air;
@@ -298,7 +378,8 @@ function animateShards({items,shades},f,blocking){
     shadow.material.opacity=.48/(1+Math.max(0,y-endY)*3);
   }
 }
-export function makeContainment(scene,{lineup=true,slots=CONTAINMENT_ROSTER,detailed=[],runnerReveal=false,aisleMarks=true}={}){
+export function makeContainment(scene,{lineup=true,slots=CONTAINMENT_ROSTER,detailed=[],runnerReveal=false,
+  breachDetail=false,clearSill=false,aisleMarks=true}={}){
   const palette={
     steel:metalTexture([86,99,116],1.6,.035,.72), rim:metalTexture([151,162,168],1.2,.018,.52),
     wall:metalTexture([65,51,54],.47,.052,.87), sill:metalTexture([63,72,82],1.32,.043,.93),
@@ -322,7 +403,8 @@ export function makeContainment(scene,{lineup=true,slots=CONTAINMENT_ROSTER,deta
     copy.position.x-=ROSTER_LAP_LENGTH;
     scene.add(copy);
   };
-  const hero=makePod(scene,0,palette,true);
+  const opening=clearSill?sillCatchHole:breachDetail?breachHole:holePoints;
+  const hero=makePod(scene,0,palette,true,false,breachDetail,opening);
   const cast=[];
   if(!lineup){
     makePod(scene,-2.46,palette);
@@ -341,7 +423,11 @@ export function makeContainment(scene,{lineup=true,slots=CONTAINMENT_ROSTER,deta
     }
   }
   const blood=bloodMaterial();
-  const smear=mark(scene,blood,impact[0],impact[1],paneZ(impact[0])+.016,.122,.071);
+  const transfer=breachDetail?glassTransferMaterial():null;
+  const smear=breachDetail?obj(scene,new T.PlaneGeometry(.29,.17),transfer,
+    [impact[0],impact[1],paneZ(impact[0])+.016]):
+    mark(scene,blood,impact[0],impact[1],paneZ(impact[0])+.016,.122,.071);
+  if(breachDetail)smear.renderOrder=15;
   smear.rotation.z=.28;
   const stains=[mark(scene,blood,.421,.042,1.329,.116,.043,true),
     mark(scene,blood,.44,floorY+.017,1.85,.086,.054,true),
@@ -364,19 +450,21 @@ export function makeContainment(scene,{lineup=true,slots=CONTAINMENT_ROSTER,deta
   });
   const alarm=new T.PointLight('#ff462b',17,12,2);
   alarm.position.set(-2.2,3.38,1.7);scene.add(alarm);
-  return {hero,smear,stains,fog,cast,shards:shardSet(scene,shade,blood),alarm,dynamicShadow,palette,runnerWall};
+  return {hero,smear,stains,fog,cast,shards:shardSet(scene,shade,blood,breachDetail,transfer,opening),
+    alarm,dynamicShadow,palette,runnerWall};
 }
 export function updateContainment(set,rig,f,blocking,frame,cameraX,decoy='mimic'){
   const broken=f>=HIT&&!blocking;
   const bow=f===90&&!blocking;
   set.hero.panel.visible=!broken;
   set.hero.broken.forEach(m=>m.visible=broken);
+  set.hero.contactCracks.forEach(m=>m.visible=bow);
   if(set.hero.bowed!==bow){
     set.hero.bowed=bow;
     const p=set.hero.panePos;
     for(let i=0;i<p.count;i++){
       const x=p.getX(i),y=p.getY(i);
-      const push=bow?.077*Math.exp(-((x-impact[0])**2+(y-impact[1])**2)/.075):0;
+      const push=bow?bowAt(x,y):0;
       p.setZ(i,set.hero.flatZ[i]+push);
     }
     p.needsUpdate=true;set.hero.panel.geometry.computeVertexNormals();

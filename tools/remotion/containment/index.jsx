@@ -1,23 +1,40 @@
 import React,{useLayoutEffect,useRef} from 'react';
-import {AbsoluteFill,Composition,cancelRender,continueRender,delayRender,registerRoot,useCurrentFrame} from 'remotion';
+import {AbsoluteFill,Composition,Sequence,cancelRender,continueRender,delayRender,registerRoot,useCurrentFrame} from 'remotion';
 import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {key} from '../../../assets/stickman/motion-math.js';
 import {buildTekeTeke,poseTekeTeke} from '../../../assets/stickman/characters/teke-teke/source/teke-rig.js';
-import {makeContainment,updateContainment,PANE_WIDTH} from './containment-room-scene.js';
-import {BLACK_SHUCK_ROSTER,BLACK_SHUCK_TWO_PASS,CONTAINMENT_ROSTER,POD_SPACING,ROSTER_LAP_LENGTH,TWO_PASS_ROSTER} from './containment-roster.js';
+import {makeContainment,paneZ,updateContainment,PANE_WIDTH} from './containment-room-scene.js';
+import {BLACK_SHUCK_ROSTER,BLACK_SHUCK_TWO_PASS,CONTAINMENT_ROSTER,POD_SPACING,ROSTER_LAP_LENGTH,TWO_PASS_ROSTER,buildMimicMirror,repeatRoster,selectionRoster} from './containment-roster.js';
 import {buildBlackShuck,poseBlackShuck} from '../../../assets/stickman/characters/black-shuck/source/black-shuck-rig.js';
 import {blackShuckCamera,breathPane,pawShadows,setBlackShuckEffects} from './black-shuck-scene.js';
 import {ATTACK_START,FALSE_STOP,LOOP_OFFSET,REVERSE_START,TRUE_STOP,makeTwoPassSpin} from './roulette-spin-motion.js';
+import {buildMimic,poseMimic,tapPoints} from '../../../assets/stickman/characters/mimic/source/mimic-rig.js';
+import {MimicTapReversal,MIMIC_TAP_FRAMES,mimicAssetUrl} from './mimic-tap-scene.jsx';
+import {CaptionTrack} from '../../../assets/stickman/AtmosphereOverlay.jsx';
 import {buildRunnerReveal,poseRunnerReveal,runnerRevealCamera} from './runner-reveal.js';
 
 const width=540,height=960;
+const mimicRoster=selectionRoster('mimic');
+const mimicTwoPass=repeatRoster(mimicRoster);
+const rouletteSlots=(shuck,mimic)=>mimic?mimicTwoPass:shuck?BLACK_SHUCK_TWO_PASS:TWO_PASS_ROSTER;
 const loopX=makeTwoPassSpin(POD_SPACING,PANE_WIDTH,CONTAINMENT_ROSTER.length);
 const loopFake=frame=>frame>=FALSE_STOP&&frame<REVERSE_START;
 const runnerRevealStart=ATTACK_START+180;
+const tekeHeadUrl=new URL('../../../assets/stickman/characters/teke-teke/source/teke-teke-face.glb',import.meta.url).href;
+const tekeContactUrl=new URL('../../../assets/stickman/characters/teke-teke/source/teke-teke-contact.glb',import.meta.url).href;
 
-function cameraFor(f,frame,shuck){
+function cameraFor(f,frame,shuck,blenderFace,faceStudy,silentLunge){
   const camera=new T.PerspectiveCamera(38,width/height,.075,45);
-  if(shuck&&frame>=ATTACK_START){
+  if(faceStudy){
+    const contact=faceStudy.startsWith('contact-');
+    const focus=contact?new T.Vector3(-.075,.52,.55):new T.Vector3(-.065,.84,.80);
+    const angle=faceStudy.endsWith('three-quarter')?(contact?-.52:-.68):0;
+    const distance=contact?3.02:1.92;
+    camera.position.set(focus.x+distance*Math.sin(angle),contact?.58:.67,focus.z+distance*Math.cos(angle));
+    camera.lookAt(focus);
+    camera.fov=34;
+  }else if(shuck&&frame>=ATTACK_START){
     blackShuckCamera(camera,frame-ATTACK_START);
   }else if(f<45||f>=129){
     const x=loopX(frame);
@@ -26,14 +43,16 @@ function cameraFor(f,frame,shuck){
     camera.fov=key(frame,[[0,38],[82,38],[FALSE_STOP,42,true],[REVERSE_START,42],[TRUE_STOP,38,true]]);
   }else if(f<78){
     const z=key(f,[[45,5.73],[77,5.21,true]]);
-    camera.position.set(0,.73,z);
-    camera.lookAt(0,.69,.50);
+    const hand=silentLunge?key(f,[[66,0],[77,1,true]]):0;
+    camera.position.set(-.11*hand,.73,z-.40*hand);
+    camera.lookAt(-.025*hand,.69-.038*hand,.50);
     camera.fov=36;
   }else{
     const z=key(f,[[78,5.00],[90,4.47],[100,4.32,true],[128,4.53,true]]);
     const shake=f>=91?Math.cos((f-91)*2.12)*Math.exp(-(f-91)/6):0;
-    camera.position.set(shake*.033,.85+shake*.015,z);
-    camera.lookAt(0,.72,.68);
+    const recoil=silentLunge?key(f,[[90,0],[94,.38,true],[108,.15,true],[128,.06]]):0;
+    camera.position.set((blenderFace?-.32:0)+shake*.033-recoil*.19,.85+shake*.015+recoil*.12,z+recoil);
+    camera.lookAt(blenderFace?.07:0,.72,.68);
     camera.fov=39;
   }
   camera.updateProjectionMatrix();
@@ -73,9 +92,9 @@ function spotlight(scene,x,power){
   scene.add(shaft);
   return {lamp,shaft};
 }
-function createView(canvas,haunted,shuck,reveal){
+function createView(canvas,haunted,shuck,reveal,blenderHead,faceStudy,contacts,mimicAsset){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});
-  renderer.setSize(810,1440,false);
+  renderer.setSize(blenderHead||faceStudy||mimicAsset?1080:810,blenderHead||faceStudy||mimicAsset?1920:1440,false);
   renderer.outputColorSpace=T.SRGBColorSpace;
   renderer.toneMapping=T.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.12;
@@ -91,8 +110,9 @@ function createView(canvas,haunted,shuck,reveal){
   rear.position.set(2.4,2.5,-2.2);scene.add(rear);
   const sideLights=[-4.92,-2.46,2.46,4.92].map(x=>spotlight(scene,x,5.2));
   const heroLight=spotlight(scene,0,11.7).lamp;
-  const rig=shuck?buildBlackShuck(scene):buildTekeTeke(scene,{haunted});
-  if(shuck)poseBlackShuck(rig,0);
+  const rig=mimicAsset?buildMimic(scene,mimicAsset):shuck?buildBlackShuck(scene):buildTekeTeke(scene,{haunted,blenderHead,contacts});
+  if(mimicAsset)poseMimic(rig,0,tapPoints(0,paneZ).inside);
+  else if(shuck)poseBlackShuck(rig,0);
   else poseTekeTeke(rig,0);
   const duplicate=rig.root.clone(true);
   duplicate.position.x-=ROSTER_LAP_LENGTH;
@@ -107,25 +127,24 @@ function createView(canvas,haunted,shuck,reveal){
     other.position.x-=ROSTER_LAP_LENGTH;
     scene.add(other);
   }
-  const set=makeContainment(scene,shuck?{slots:BLACK_SHUCK_ROSTER,detailed:['teke'],runnerReveal:reveal}:undefined);
+  if(mimicAsset){
+    const mirror=buildMimicMirror(scene).parent;
+    const mirrorCopy=mirror.clone(true);
+    mirrorCopy.position.x-=ROSTER_LAP_LENGTH;
+    scene.add(mirrorCopy);
+  }
+  const set=makeContainment(scene,mimicAsset?{slots:mimicRoster}:shuck?{slots:BLACK_SHUCK_ROSTER,detailed:['teke'],runnerReveal:reveal}:
+    {breachDetail:Boolean(blenderHead),clearSill:Boolean(contacts)});
   const shuckEffects=shuck?{breath:breathPane(scene),shadows:pawShadows(scene)}:null;
   const runner=reveal?buildRunnerReveal(scene):null;
   return {renderer,scene,rig,set,heroLight,sideLights,shuckEffects,runner};
 }
 
-function RoomCanvas({f,frame,camera,blocking,haunted,shuck,reveal,longReveal}){
+function RoomCanvas({f,frame,camera,blocking,haunted,shuck,reveal,longReveal,blenderFace,faceStudy,silentLunge,mimic}){
   const canvas=useRef(null), current=useRef(null);
+  const latestDraw=useRef(null);
   useLayoutEffect(()=>{
-    const handle=delayRender('Create 3D containment room');
-    try{
-      current.current=createView(canvas.current,haunted,shuck,reveal);
-      continueRender(handle);
-      return ()=>current.current.renderer.dispose();
-    }catch(error){cancelRender(error);}
-  },[haunted,shuck,reveal]);
-  useLayoutEffect(()=>{
-    const handle=delayRender('Draw containment room and selected threat');
-    try{
+    latestDraw.current=()=>{
       const {renderer,scene,rig,set,heroLight,sideLights,shuckEffects,runner}=current.current;
       if(runner){
         const visible=frame>=runnerRevealStart;
@@ -134,8 +153,10 @@ function RoomCanvas({f,frame,camera,blocking,haunted,shuck,reveal,longReveal}){
         runner.keyLight.visible=visible;
         renderer.toneMappingExposure=visible?poseRunnerReveal(runner,frame-runnerRevealStart,longReveal):1.12;
       }
-      const select=f<45, decoy=shuck?'tall':'mimic';
-      if(shuck){
+      const select=f<45, decoy=mimic?'safe':shuck?'tall':'mimic';
+      if(mimic){
+        heroLight.intensity=key(frame,[[0,3.4],[118,3.4],[123,5],[132,11.7],[134,11.7]]);
+      }else if(shuck){
         const n=Math.max(0,frame-ATTACK_START);
         poseBlackShuck(rig,n);
         setBlackShuckEffects(shuckEffects.breath,shuckEffects.shadows,n);
@@ -144,14 +165,16 @@ function RoomCanvas({f,frame,camera,blocking,haunted,shuck,reveal,longReveal}){
           :key(n,[[0,11.7],[18,20,true],[119,20],[150,20],[179,19]]);
       }else{
         // Travel with the pane's flex on the single contact frame.
-        poseTekeTeke(rig,f,f===90?(blocking?.010:.085):0);
+        const shoulderFollow=blenderFace&&!blocking?key(f,[[90,.085],[91,.135],[94,.114],[106,0,true]]):0;
+        const contactLead=f===90?(blocking?.010:.085):f>90?shoulderFollow:0;
+        poseTekeTeke(rig,f,contactLead);
         rig.neck.visible=f<86||f>=99;
         heroLight.intensity=select
           ?key(frame,[[0,3.4],[118,3.4],[123,5],[132,11.7],[134,11.7]])
           :key(f,[[40,11.7],[89,11.7],[91,16],[94,11.2],[179,11.2]]);
       }
       const index=Math.round(camera.position.x/POD_SPACING);
-      const slots=shuck?BLACK_SHUCK_TWO_PASS:TWO_PASS_ROSTER;
+      const slots=rouletteSlots(shuck,mimic);
       const candidates=slots.filter(slot=>slot.x!==0)
         .sort((a,b)=>Math.abs(a.x-camera.position.x)-Math.abs(b.x-camera.position.x));
       sideLights.forEach(({lamp,shaft},i)=>{
@@ -164,20 +187,50 @@ function RoomCanvas({f,frame,camera,blocking,haunted,shuck,reveal,longReveal}){
           :passing;
       });
       const roomFrame=shuck?select?f:Math.min(frame-ATTACK_START+45,89):f;
-      updateContainment(set,rig,roomFrame,blocking||shuck,frame,camera.position.x,decoy);
+      updateContainment(set,rig,roomFrame,blocking||shuck||mimic,frame,camera.position.x,decoy);
       if(shuck&&!select){
         set.alarm.position.x=-3.1;
         set.alarm.intensity=13;
       }
       renderer.render(scene,camera);
-      continueRender(handle);
-    }catch(error){cancelRender(error);}
-  },[camera,f,frame,blocking,shuck,longReveal]);
+    };
+    if(current.current){
+      try{latestDraw.current();}catch(error){cancelRender(error);}
+    }
+  },[camera,f,frame,blocking,shuck,longReveal,blenderFace,mimic]);
+  useLayoutEffect(()=>{
+    const handle=delayRender('Load containment room and selected threat');
+    let disposed=false,pending=true;
+    async function setup(){
+      try{
+        const loader=new GLTFLoader();
+        const [head,contacts,mimicModel]=await Promise.all([
+          blenderFace?loader.loadAsync(tekeHeadUrl):null,
+          silentLunge?loader.loadAsync(tekeContactUrl):null,
+          mimic?loader.loadAsync(mimicAssetUrl):null,
+        ]);
+        if(disposed)return;
+        current.current=createView(canvas.current,haunted,shuck,reveal,head?.scene,faceStudy,contacts?.scene,mimicModel?.scene);
+        latestDraw.current();
+        pending=false;
+        continueRender(handle);
+      }catch(error){
+        if(!disposed){pending=false;cancelRender(error);}
+      }
+    }
+    setup();
+    return ()=>{
+      disposed=true;
+      if(pending)continueRender(handle);
+      current.current?.renderer.dispose();
+      current.current=null;
+    };
+  },[haunted,shuck,reveal,blenderFace,faceStudy,silentLunge,mimic]);
   const blur=frame<FALSE_STOP?Math.min(1.7,Math.abs(loopX(frame+1)-loopX(frame))*2):0;
   return <canvas ref={canvas} style={{width:'100%',height:'100%',display:'block',filter:blur>.05?`blur(${blur}px)`:undefined}}/>;
 }
 
-function Titles({f,frame,camera,blocking,shuck,reveal}){
+function Titles({f,frame,camera,blocking,shuck,reveal,mimic}){
   const wide=f<45||!shuck&&f>=129;
   const rolling=frame<TRUE_STOP+2;
   const fake=loopFake(frame);
@@ -192,7 +245,7 @@ function Titles({f,frame,camera,blocking,shuck,reveal}){
     </defs>
     <rect width="540" height="960" fill="url(#edge-darkening)"/>
     {wide&&<g>
-      {(shuck?BLACK_SHUCK_TWO_PASS:TWO_PASS_ROSTER).map(({x,label})=>{
+      {rouletteSlots(shuck,mimic).map(({x,label})=>{
         const [sx,sy]=point(camera,x,2.85,1.18);
         if(sx<-92||sx>632)return null;
         const active=x===0&&frame>=TRUE_STOP;
@@ -225,21 +278,36 @@ function Titles({f,frame,camera,blocking,shuck,reveal}){
   </svg>;
 }
 
-function ContainmentRoulette({blocking=false,haunted=true,shuck=false,reveal=false,longReveal=false}){
+function ContainmentRoulette({blocking=false,haunted=true,shuck=false,reveal=false,longReveal=false,blenderFace=false,faceStudy,silentLunge=false,mimic=false}){
   const frame=useCurrentFrame();
   const f=frame-LOOP_OFFSET;
-  const camera=cameraFor(f,frame,shuck);
+  const camera=cameraFor(f,frame,shuck,blenderFace,faceStudy,silentLunge);
   if(reveal&&frame>=runnerRevealStart){
     runnerRevealCamera(camera,frame-runnerRevealStart,longReveal);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
   }
   return <AbsoluteFill style={{backgroundColor:'#10121a',fontFamily:'DejaVu Sans, sans-serif'}}>
-    <RoomCanvas f={f} frame={frame} camera={camera} blocking={blocking} haunted={haunted} shuck={shuck} reveal={reveal} longReveal={longReveal}/>
-    <Titles f={f} frame={frame} camera={camera} blocking={blocking} shuck={shuck} reveal={reveal}/>
+    <RoomCanvas f={f} frame={frame} camera={camera} blocking={blocking} haunted={haunted} shuck={shuck} reveal={reveal}
+      longReveal={longReveal} blenderFace={blenderFace} faceStudy={faceStudy} silentLunge={silentLunge} mimic={mimic}/>
+    {!faceStudy&&<Titles f={f} frame={frame} camera={camera} blocking={blocking} shuck={shuck} reveal={reveal} mimic={mimic}/>}
   </AbsoluteFill>;
 }
+function MimicRoulette({captions=[]}){
+  return <AbsoluteFill>
+    <Sequence durationInFrames={ATTACK_START}>
+      <ContainmentRoulette mimic/>
+    </Sequence>
+    <Sequence from={ATTACK_START}>
+      <MimicTapReversal/>
+    </Sequence>
+    <CaptionTrack cues={captions} fps={30}/>
+  </AbsoluteFill>;
+}
+
 registerRoot(()=><>
+  <Composition id="MimicRoulette" component={MimicRoulette} width={1080} height={1920}
+    fps={30} durationInFrames={ATTACK_START+MIMIC_TAP_FRAMES}/>
   <Composition id="BlackShuckRoulette" component={ContainmentRoulette} width={1080} height={1920} fps={30}
     durationInFrames={ATTACK_START+180} defaultProps={{shuck:true}}/>
   <Composition id="BlackShuckRunnerReveal" component={ContainmentRoulette} width={1080} height={1920} fps={30}
@@ -248,6 +316,10 @@ registerRoot(()=><>
     durationInFrames={runnerRevealStart+120} defaultProps={{shuck:true,reveal:true,longReveal:true}}/>
   <Composition id="TekeTekeHauntedFace" component={ContainmentRoulette} width={1080} height={1920} fps={30}
     durationInFrames={ATTACK_START+135}/>
+  <Composition id="TekeTekeBlenderBreach" component={ContainmentRoulette} width={1080} height={1920} fps={30}
+    durationInFrames={ATTACK_START+135} defaultProps={{blenderFace:true}}/>
+  <Composition id="TekeTekeSilentLunge" component={ContainmentRoulette} width={1080} height={1920} fps={30}
+    durationInFrames={ATTACK_START+135} defaultProps={{blenderFace:true,silentLunge:true}}/>
   <Composition id="TekeTekeTwoPass" component={ContainmentRoulette} width={1080} height={1920} fps={30}
     durationInFrames={ATTACK_START+135} defaultProps={{haunted:false}}/>
   <Composition id="TekeTekeBlocking" component={ContainmentRoulette} width={1080} height={1920} fps={30}

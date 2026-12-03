@@ -15,7 +15,7 @@ Get explicit user approval of the saved episode plan before rendering any episod
 The project budget is **$0**. Use only free local tools—skip paid services, subscriptions, trials, and metered/credit-based APIs.
 
 - **Animation & Compositing (Remotion + 2D SVG/GSAP + 3D Three.js):**
-  - **Characters:** Use the shared 2D SVG cast for authored views or the saved Three.js Runner and Leviathan models when a scene needs consistent volume across angles. Choose the method after scanning the shot list. Use the [design proofs](WORKFLOW.md#reuse-the-designs) to test face acting, outfit silhouette, and prop contact.
+  - **Characters:** Use the shared 2D SVG cast for authored views or saved Three.js rigs when a scene needs consistent volume across angles. Sculpt and texture detailed 3D threats in local Blender, then use Three.js for [poses, motion, and contacts](WORKFLOW.md#blender-detail-and-threejs-motion). Choose the method after scanning the shot list. Use the [design proofs](WORKFLOW.md#reuse-the-designs) to test face acting, outfit silhouette, and prop contact.
   - **Environments and Props:** Build [reusable 3D sets](references/long-form-camera-voice/README.md#build-rich-3d-backgrounds) and physical props in local Three.js for major locations. Stage character contacts, shadows, and foreground occlusion against the same camera and set. Use SVG for graphics, 2D character art, and proof overlays.
   - **Proof & Clue Cutaways:** SVG stroke draw-on animations (carvings, phone alerts, maps, warning signs, wet handprints).
 - **Voice & Audio:** Local Qwen3-TTS VoiceDesign on CPU for synthesized dialogue. Use the [local setup](WORKFLOW.md#local-qwen-voice-setup) and direct the narrator and MC separately. Mix dialogue, horror drones, and foley locally with FFmpeg (`%LOCALAPPDATA%\AIShortVideos\ffmpeg-*\bin\ffmpeg.exe`).
@@ -42,6 +42,8 @@ Before designing or coding a new episode, read the machine-readable studio inven
 ## Episode Preview Checks
 
 - **Mandatory visual detail:** Follow the [visual detail standard](WORKFLOW.md#visual-detail-is-mandatory) for characters, props, and backgrounds. Uniform smooth textures that make surfaces look like plastic or unfinished geometry fail final review. Verify an actual close-up and wide or second angle under the scene lighting at phone size. Fix failures before rendering the final episode.
+
+- **Mandatory threat design and action review:** Record the threat's scary feature and its movement in its character pack and follow the [signature scare story rule](WORKFLOW.md#write-the-threats-scare-into-the-story). Check that the [planned scare](WORKFLOW.md#threat-faces-and-reveals) reads at phone size in the reveal angle and a second angle. Correct awkward construction, unintended comic expressions, or unclear action before the final render.
 
 - After writing the full story, scan it for events the audience must see happen, especially changes in clues and props. List the character views the shot list calls for and draw missing 2D views before blocking. For a front threat reveal, frame the full face with both sides of the silhouette readable.
 - Watch the 6–10 second scare test muted at phone size and normal speed before detailing the set. Check that you can see the goal, what blocks it, when the lead notices, and what they do next. Scrub the same action from two angles to verify ground contact, perspective, and foreground occlusion. See the [2D and 3D staging guide](references/long-form-camera-voice/README.md#stage-2d-action-in-a-3d-set).

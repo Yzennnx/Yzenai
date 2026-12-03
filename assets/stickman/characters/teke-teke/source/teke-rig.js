@@ -88,6 +88,19 @@ function mesh(parent,mat,scale,pos=[0,0,0],geo=unitSphere){
   parent.add(m);
   return m;
 }
+function makeBlenderHairCap(){
+  const geometry=unitSphere.clone();
+  const points=geometry.attributes.position;
+  for(let i=0;i<points.count;i++){
+    const z=points.getZ(i);
+    if(z<=0)continue;
+    const y=.139+.251*points.getY(i);
+    const recess=1-T.MathUtils.smoothstep(y,.12,.25);
+    points.setZ(i,z*(1-.39*recess));
+  }
+  geometry.computeVertexNormals();
+  return geometry;
+}
 function tube(parent,mat,values,rad=.01,res=17){
   const curve=new T.CatmullRomCurve3(values.map(([x,y,z])=>V(x,y,z)));
   const g=new T.TubeGeometry(curve,res,rad,6,false);
@@ -128,7 +141,18 @@ function segment(m,a,b,rx,rz){
   m.quaternion.setFromUnitVectors(up,d.clone().normalize());
   m.scale.set(rx,d.length()*.59,rz);
 }
-function buildHand(parent,skin,nail,blood,marked){
+function buildHand(parent,skin,nail,blood,marked,detail){
+  if(detail){
+    const root=detail.clone(true);
+    const fingers=range(4,i=>root.getObjectByName(`Finger_${i}`));
+    if(fingers.some(finger=>!finger))throw new Error('Teke Teke hand needs four finger pivots');
+    if(!marked)root.scale.x=-1;
+    else for(let i=0;i<4;i++){
+      mesh(root,blood,[.019+grain(i)*.008,.0025,.024],[grain(i+5)*.102-.052,.046,grain(i+7)*.076]);
+    }
+    parent.add(root);
+    return {root,fingers};
+  }
   const root=new T.Group();
   parent.add(root);
   mesh(root,skin,[.091,.041,.106],[0,.016,.024]);
@@ -150,7 +174,12 @@ function buildHand(parent,skin,nail,blood,marked){
   }
   return {root,fingers};
 }
-export function buildTekeTeke(scene,{haunted=false}={}){
+export function buildTekeTeke(scene,{haunted=false,blenderHead,contacts}={}){
+  const detailedHand=contacts?.getObjectByName('TekeHand');
+  const detailedCuff=contacts?.getObjectByName('TekeCuff');
+  if(contacts&&(!detailedHand||!detailedCuff?.isMesh)){
+    throw new Error('Teke Teke contact asset needs TekeHand and TekeCuff');
+  }
   const skin=surface('skin'), cloth=surface('cloth'), trim=surface('trim'), hair=surface('hair'), blood=surface('blood');
   hair.side=T.DoubleSide;
   const hairLine=glaze('#5d5c56',.79), shadow=glaze('#3a3937'), black=glaze('#211b25'), nail=glaze('#a39e86');
@@ -172,7 +201,17 @@ export function buildTekeTeke(scene,{haunted=false}={}){
   const neck=mesh(torso,skin,[.081,.098,.087],[0,.222,.068]);
   const head=new T.Group();
   torso.add(head);
-  const hauntedFace=haunted?buildHauntedFace(head,{mesh,tube,surface,glaze}):null;
+  const originalHead=blenderHead?new T.Group():head;
+  if(blenderHead)head.add(originalHead,blenderHead);
+  const hauntedFace=haunted?buildHauntedFace(originalHead,{mesh,tube,surface,glaze}):null;
+  const eyePivots=blenderHead?['EyeAim_L','EyeAim_R'].map(name=>blenderHead.getObjectByName(name)):[];
+  let mouth;
+  blenderHead?.traverse(node=>{
+    if(node.morphTargetDictionary?.CrookedSmile!==undefined)mouth=node;
+  });
+  if(blenderHead&&(!mouth||eyePivots.some(eye=>!eye))){
+    throw new Error('Teke Teke GLB needs EyeAim_L, EyeAim_R and CrookedSmile');
+  }
   const lids=[];
   if(!haunted){
   mesh(head,skin,[.244,.342,.215],[0,.011,.032],facialGeometry());
@@ -200,7 +239,9 @@ export function buildTekeTeke(scene,{haunted=false}={}){
   tube(head,shadow,[[-.056,-.189,.214],[-.009,-.188,.227],[.047,-.190,.212]],.0045);
   }
   // Dark base visible between the locks. Ribbons provide torn, asymmetric silhouettes.
-  mesh(head,hair,haunted?[.248,.251,.229]:[.251,.252,.221],haunted?[0,.139,-.012]:[0,.126,-.025]);
+  const hairCap=mesh(head,hair,haunted?[.248,.251,.229]:[.251,.252,.221],
+    haunted?[0,.139,-.012]:[0,.126,-.025]);
+  const blenderHairCap=blenderHead?makeBlenderHairCap():null;
   const locks=new T.Group(); head.add(locks);
   for(const side of [-1,1])for(let i=0;i<8;i++){
     const q=i/7, x=side*(haunted?.218+q*.067:.238+q*.074);
@@ -220,6 +261,10 @@ export function buildTekeTeke(scene,{haunted=false}={}){
       [[-.11+q*.247,.348,.056],[-.183+q*.37,.284,.166],
       [-.215+q*.40,.172,.233],[-.248+q*.40,.076+q*.077,.222],
       [-.248+q*.405,-.069+q*.13,.193]];
+    if(blenderHead&&i>=2&&i<=9){
+      pts[3][1]=.142+grain(i+63)*.017;
+      pts[4][1]=i===5?.094:.112+grain(i+13)*.026;
+    }
     ribbon(locks,hair,pts,haunted?.030+.010*grain(i+3):.036);
     tube(locks,hairLine,pts.map(([x,y,z],j)=>[x+.005,y,z+.010*(1-j*.1)]),.00155,22);
   }
@@ -239,33 +284,51 @@ export function buildTekeTeke(scene,{haunted=false}={}){
     const forearm=mesh(root,cloth,[1,1,1]);
     const elbow=mesh(root,cloth,[.12,.112,.125]);
     const cuff=mesh(root,trim,[1,1,1]);
+    if(detailedCuff){
+      cuff.geometry=detailedCuff.geometry;
+      cuff.material=detailedCuff.material;
+    }
     const shoulder=mesh(root,cloth,[.160,.153,.152]);
     const patches=range(8,i=>mesh(root,blood,[.018+grain(i)*.017,.025+grain(i+1)*.014,.006]));
     for(const p of patches)p.rotation.z=(grain(p.id+26)-.5)*2.2;
-    const hand=buildHand(root,skin,nail,blood,side===-1);
+    const hand=buildHand(root,skin,nail,blood,side===-1,detailedHand);
     return {side,sleeve,forearm,elbow,cuff,shoulder,patches,hand};
   });
-  return {root,torso,head,neck,locks,arms,lids,hauntedFace};
+  return {root,torso,head,neck,hairCap,blenderHairCap,locks,arms,lids,hauntedFace,originalHead,blenderHead,eyePivots,mouth,contacts};
 }
 
 export function poseTekeTeke(rig,f,contactLead=0){
-  const depth=key(f,[[28,-.57],[44,-.56],[53,-.51],[63,-.15],[68,-.15],[77,.225],[81,.255],
+  const motion=rig.contacts&&f>=72&&f<90?key(f,[[72,72],[79,72],[90,90]]):f;
+  const depth=key(motion,[[28,-.57],[44,-.56],[53,-.51],[63,-.15],[68,-.15],[77,.225],[81,.255],
     [87,.58],[90,.88],[94,.95],[101,1.085],[110,.99,true],[129,1.01],[179,1.015]]);
-  const y=key(f,[[28,.42],[44,.422],[53,.36],[63,.47],[68,.367],[77,.465],[83,.43],[90,.55],
+  const y=key(motion,[[28,.42],[44,.422],[53,.36],[63,.47],[68,.367],[77,.465],[83,.43],[90,.55],
     [94,.435],[101,.43],[110,.459],[129,.46],[179,.449]]);
-  const shift=key(f,[[44,0],[53,-.075],[63,-.028],[68,.086],[77,.03],[86,-.075],[90,.079],[103,.023],[179,0]]);
-  const roll=key(f,[[44,.01],[53,-.14],[63,-.05],[68,.14],[77,.051],[84,-.059],[90,-.15],[97,-.087],[128,-.02]]);
+  const shift=key(motion,[[44,0],[53,-.075],[63,-.028],[68,.086],[77,.03],[86,-.075],[90,.079],[103,.023],[179,0]]);
+  const roll=key(motion,[[44,.01],[53,-.14],[63,-.05],[68,.14],[77,.051],[84,-.059],[90,-.15],[97,-.087],[128,-.02]]);
   rig.torso.position.set(shift,y,depth);
-  rig.torso.rotation.set(key(f,[[44,.10],[53,.18],[64,.01],[68,.18],[79,.10],[90,.39],[99,.19],[113,.15]]),0,roll);
+  rig.torso.rotation.set(key(motion,[[44,.10],[53,.18],[64,.01],[68,.18],[79,.10],[90,.39],[99,.19],[113,.15]]),0,roll);
   rig.head.position.set(key(f,[[44,-.035],[68,.015],[90,-.095],[107,-.019]]),.461,
     key(f,[[44,.05],[80,.068],[87,-.034],[90,-.20],[97,-.07],[108,.046]]));
   rig.head.rotation.set(key(f,[[29,.25],[44,.02],[53,.17],[68,.10],[80,.027],[90,.45],[99,.27],[110,.025]]),.044*Math.sin(f*.074),-.082-roll*.29);
   if(rig.hauntedFace){
-    const eyeHold=key(f,[[28,.23],[41,.055],[49,.065],[75,.045],[85,.155],[89,.46],[96,.45],[106,.076],[179,.072]]);
+    const eyeHold=key(motion,[[28,.23],[41,.055],[49,.065],[75,.045],[85,.155],[89,.46],[96,.45],[106,.076],[179,.072]]);
     rig.head.rotation.x=eyeHold;
     rig.head.rotation.z=-.079-roll*.78;
     rig.head.rotation.y=key(f,[[28,-.11],[41,0],[85,-.005],[90,.11],[104,0]]);
     animateHauntedFace(rig.hauntedFace,f);
+  }
+  if(rig.blenderHead){
+    const reveal=f>=34;
+    rig.originalHead.visible=!reveal;
+    rig.blenderHead.visible=reveal;
+    rig.neck.position.z=reveal?.022:.068;
+    rig.neck.scale.z=reveal?.072:.087;
+    rig.hairCap.geometry=reveal?rig.blenderHairCap:unitSphere;
+    const gaze=key(f,[[34,.14],[42,-.060,true],[87,-.036],[90,.054],[102,-.018,true]]);
+    for(const eye of rig.eyePivots)eye.rotation.set(gaze,.034,0,'YXZ');
+    rig.mouth.morphTargetInfluences[rig.mouth.morphTargetDictionary.CrookedSmile]=
+      key(f,rig.contacts?[[71,0],[78,.34,true],[84,1,true],[91,.58],[101,.73],[117,.17,true]]:
+        [[65,0],[73,.15],[85,1,true],[91,.58],[101,.73],[117,.17,true]]);
   }
   rig.locks.rotation.x=key(f,[[45,0],[53,.08],[58,-.11],[68,.11],[75,-.12],[90,-.22],[96,.16],[114,0]]);
   rig.locks.rotation.z=key(f,[[45,0],[52,.048],[62,.035],[68,-.065],[78,-.045],[91,.112],[111,.006]]);
@@ -274,16 +337,17 @@ export function poseTekeTeke(rig,f,contactLead=0){
     e.scale.y=.019*blink; iris.scale.y=.020*blink; pupil.scale.y=.015*blink;
   }
   rig.torso.updateMatrixWorld(true);
+  const catchWeight=rig.blenderHead?key(f,[[94,0],[101,.58],[106,1,true]]):0;
   for(const arm of rig.arms){
     const left=arm.side<0;
-    const ez=left ? key(f,[[28,-.24],[47,-.24],[53,.127],[64,.127],[68,.18],[77,.49],
+    const ez=left ? key(motion,[[28,-.24],[47,-.24],[53,.127],[64,.127],[68,.18],[77,.49],
       [85,.76],[90,.92],[98,1.27],[106,1.34],[179,1.34]]) :
-      key(f,[[28,-.17],[54,-.17],[60,.07],[68,.52],[77,.52],[83,.64],[90,.88],[97,1.19],[106,1.38],[179,1.38]]);
-    const ey=left ? key(f,[[45,.109],[49,.23],[53,.11],[64,.11],[72,.22],[77,.149],
+      key(motion,[[28,-.17],[54,-.17],[60,.07],[68,.52],[77,.52],[83,.64],[90,.88],[97,1.19],[106,1.38],[179,1.38]]);
+    const ey=left ? key(motion,[[45,.109],[49,.23],[53,.11],[64,.11],[72,.22],[77,.149],
       [84,.232],[90,.261],[97,.155],[105,.126]]) :
-      key(f,[[45,.115],[57,.124],[63,.264],[68,.11],[77,.11],[85,.21],[90,.270],[96,.155],[105,.13]]);
-    const ex=arm.side*(left?key(f,[[45,.41],[53,.422],[64,.422],[79,.372],[96,.409]]):
-      key(f,[[45,.42],[61,.45],[68,.397],[77,.397],[92,.40],[107,.43]]));
+      key(motion,[[45,.115],[57,.124],[63,.264],[68,.11],[77,.11],[85,.21],[90,.270],[96,.155],[105,.13]]);
+    const ex=arm.side*(left?key(motion,[[45,.41],[53,.422],[64,.422],[79,.372],[96,.409]]):
+      key(motion,[[45,.42],[61,.45],[68,.397],[77,.397],[92,.40],[107,.43]]));
     const shoulder=rig.torso.localToWorld(V(arm.side*.31,.05,.094));
     if(!left){
       shoulder.z += .17 * key(f,[[82,0],[90,1],[99,0]]) + contactLead;
@@ -291,7 +355,17 @@ export function poseTekeTeke(rig,f,contactLead=0){
     }
     const elbow=V(ex,ey,ez);
     const wrist=V(ex-arm.side*.019,Math.max(.055,ey-.051),ez+key(f,[[30,.202],[80,.202],[85,.169],[90,.090],[102,.22]]));
+    const brace=rig.contacts&&left?key(f,[[70,0],[72,1,true],[79,1],[84,0,true]]):0;
+    if(brace){
+      elbow.lerp(V(-.398,.115,.313),brace);
+      wrist.lerp(V(-.380,.025,.501),brace);
+    }
     if(f>=85&&f<=90)wrist.z=Math.min(wrist.z,1.035);
+    if(catchWeight){
+      const x=arm.side*(left?.390:.414);
+      elbow.lerp(V(x,.120,left?1.145:1.17),catchWeight);
+      wrist.lerp(V(x,rig.contacts?.026:.045,left?1.325:1.344),catchWeight);
+    }
     arm.shoulder.position.copy(shoulder);
     arm.elbow.position.copy(elbow);
     segment(arm.sleeve,shoulder,elbow,.119,.115);
@@ -299,11 +373,14 @@ export function poseTekeTeke(rig,f,contactLead=0){
     segment(arm.cuff,wrist.clone().lerp(elbow,.23),wrist,.093,.091);
     arm.hand.root.position.copy(wrist);
     arm.hand.root.rotation.z=-arm.side*.087;
-    arm.hand.root.rotation.x=key(f,[[44,-.11],[50,.19],[53,-.13],[62,.12],[68,-.14],[85,.26],[91,.49],[110,-.12]]);
+    arm.hand.root.rotation.x=T.MathUtils.lerp(T.MathUtils.lerp(
+      key(f,[[44,-.11],[50,.19],[53,-.13],[62,.12],[68,-.14],[85,.26],[91,.49],[110,-.12]]),.04,brace),.09,catchWeight);
     arm.hand.fingers.forEach((p,i)=>{
       const plant=left?f>=53&&f<=64:f>=68&&f<=77;
       p.rotation.x=plant?-.08:.14+i*.04;
       if(f>=102)p.rotation.x=key(f,[[102,.11],[108,-.21],[126,.11]]);
+      if(brace)p.rotation.x=T.MathUtils.lerp(p.rotation.x,.22+(i%3)*.073,brace*key(f,[[72,0],[78,1,true],[82,1]]));
+      p.rotation.x=T.MathUtils.lerp(p.rotation.x,-.038,catchWeight);
     });
     arm.patches.forEach((p,i)=>{
       if(left){
@@ -316,6 +393,10 @@ export function poseTekeTeke(rig,f,contactLead=0){
         p.position.copy(shoulder).add(V(x,y,z+.0015));
         p.rotation.y=x/.162;
         p.rotation.x=-y/.154;
+        if(rig.blenderHead){
+          if(f>=34)p.scale.set(.018+grain(i)*.013,.017+grain(i+1)*.013,.002);
+          else p.scale.set(.018+grain(i)*.017,.025+grain(i+1)*.014,.006);
+        }
       }
     });
   }

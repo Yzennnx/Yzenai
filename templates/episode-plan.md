@@ -22,6 +22,8 @@
 
 **Character reference pack and version:** Link the exact [shared pack](../../assets/stickman/characters/README.md) for each returning character. List missing angles or contacts and any episode-specific outfit, injury, or material changes.
 
+**Threat design and performance:** Name the [scary design feature](../../WORKFLOW.md#threat-faces-and-reveals), its resting state, the expression or movement that exposes it, and the two views that will verify it. Record the same feature and movement in a new or revised character pack.
+
 **Sound continuity:** Record each location bed, the sound that returns at the payoff, and where score yields to proof cues. Use the [horror scene and audio production plan](../../references/long-form-camera-voice/audio-production-plan.md) for scene writing, direction, and asset sourcing.
 
 **Audio proof:** Pick a 15–20 second range for a new voice or score direction. List what the audience must hear with captions hidden.
@@ -36,6 +38,7 @@ Write the story through its ending before assigning scene times or camera angles
 | --- | --- |
 | What does the lead need to do, and what closes their window? | |
 | How does the killer behave in this setting, and what visible or audible event lets the lead discover it? | |
+| What triggers the signature scare, which expression or movement makes it recognizable, and what does it force the lead to do? | |
 | What risky choice does the lead make using that discovery, and how does the killer respond? | |
 | Which early clue, prop, or sound returns to determine the outcome? | |
 
@@ -77,6 +80,8 @@ For a chase, mark the handoffs between lead POV for walking or running, a 1–2 
 ## Character Views and Movement Proofs
 
 After the shot list, identify the drawings and poses it requires. Consider full-face front for a threat reveal, overhead for routes or scale, profile for contact, and three-quarter or rear views for direction and follow-through. Match anatomy, proportions, markings, prop placement, and lighting across views.
+
+For a Blender detail pass, name the close-up or contact that needs it and what must read there. Verify the asset in that shot at phone size with the actual lighting and rig anchor.
 
 | Shot or beat | Character and required view | Drawing or pose needed | Continuity or contact to verify |
 | --- | --- | --- | --- |

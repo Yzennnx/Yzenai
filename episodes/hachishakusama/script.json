@@ -1,0 +1,17 @@
+{
+  "composition": "HachishakusamaContainment",
+  "fps": 30,
+  "duration": 7.5,
+  "voiceVolume": 1.3,
+  "bed": {"file": "assets/pod-foley.wav", "volume": 1},
+  "lines": [
+    {
+      "at": 0.48,
+      "end": 2.12,
+      "speaker": "mc",
+      "text": "I can't see her eyes.",
+      "direction": "Say this quietly in one thought as you check the glass. You're trying to sound certain, but the last word trails with apprehension.",
+      "emphasis": ["EYES"]
+    }
+  ]
+}

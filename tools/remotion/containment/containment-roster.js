@@ -152,6 +152,13 @@ function mirror(root,palette,includeFigure){
   }
   return pane;
 }
+export function buildMimicMirror(root){
+  const pane=mirror(root,{},false);
+  pane.parent.position.set(-.36,0,-.35);
+  pane.material.color.set('#343845');
+  pane.material.roughness=.76;
+  return pane;
+}
 function moth(root,palette){
   const {coal,mid,red}=palette;
   for(const sign of [-1,1]){
